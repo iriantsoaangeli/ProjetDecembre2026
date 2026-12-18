@@ -1,6 +1,8 @@
 <!-- ICI ON RUN LE CODE DES CLASSES DE TEST  -->
 <?php
 
+require __DIR__ . '/../../vendor/autoload.php';
+
 use Bungalows\test\ReservationTest;
 
 /**
@@ -74,3 +76,5 @@ function testChevauvement($testData)
         echo $ok . ' | ' . $col . ' | attendu: ' . var_export($data['attendu'], true) . ' | obtenu: ' . var_export($val[$col], true) . "\n";
     }
 }
+
+testChevauvement($testChevauchement);
