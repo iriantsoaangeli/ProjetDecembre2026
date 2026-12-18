@@ -1,6 +1,6 @@
 # Résultats des tests
 
-Lancés le 2026-12-18 12:13
+Lancés le 2026-12-18 12:18
 
 ## Chevauchement : 14/14 passés
 
@@ -67,3 +67,37 @@ Lancés le 2026-12-18 12:13
 | ECHEC | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0.05 |
 | OK | F : 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 0.15 | 0.15 |
 | OK | H : 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 0 | 0 |
+
+## Nuit en haute saison (isDateChaude) : 13/13 passés
+
+| Résultat | Nuit | Attendu | Obtenu |
+|---|---|---|---|
+| OK | 2027-07-14 | false | false |
+| OK | 2027-07-15 | true | true |
+| OK | 2027-08-01 | true | true |
+| OK | 2027-09-15 | true | true |
+| OK | 2027-09-16 | false | false |
+| OK | 2027-12-14 | false | false |
+| OK | 2027-12-15 | true | true |
+| OK | 2027-12-31 | true | true |
+| OK | 2028-01-01 | true | true |
+| OK | 2028-01-05 | true | true |
+| OK | 2028-01-06 | false | false |
+| OK | 2027-03-10 | false | false |
+| OK | 2027-05-01 | false | false |
+
+## Séjour avec une nuit en haute saison (isDateChaudeArray) : 11/11 passés
+
+| Résultat | Cas | Séjour | Attendu | Obtenu |
+|---|---|---|---|---|
+| OK | A : 4 → 7 février 2027 | 2027-02-04 → 2027-02-07 | false | false |
+| OK | E : 13 → 18 juillet 2027 | 2027-07-13 → 2027-07-18 | true | true |
+| OK | départ le 15 juillet (nuit du 15 exclue) | 2027-07-12 → 2027-07-15 | false | false |
+| OK | arrivée le 15 septembre | 2027-09-15 → 2027-09-18 | true | true |
+| OK | arrivée le 16 septembre | 2027-09-16 → 2027-09-19 | false | false |
+| OK | H : 28 décembre → 3 janvier | 2027-12-28 → 2028-01-03 | true | true |
+| OK | Faly : 5 → 9 août 2025 | 2025-08-05 → 2025-08-09 | true | true |
+| OK | Faly : 7 → 10 septembre 2026 | 2026-09-07 → 2026-09-10 | true | true |
+| OK | Faly : 3 → 6 novembre 2025 | 2025-11-03 → 2025-11-06 | false | false |
+| OK | Rakoto : 2 → 5 mars 2026 | 2026-03-02 → 2026-03-05 | false | false |
+| OK | Rakoto : 10 → 13 juin 2026 | 2026-06-10 → 2026-06-13 | false | false |

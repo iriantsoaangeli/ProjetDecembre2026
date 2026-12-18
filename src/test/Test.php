@@ -4,6 +4,7 @@
 require __DIR__ . '/../../vendor/autoload.php';
 
 use Bungalows\test\ReservationTest;
+use Bungalows\test\DatesTest;
 
 /**
  * Cas de test pour la superposition de deux réservations.
@@ -245,9 +246,67 @@ function rapporter(array $resultats, string $fichier): void
     file_put_contents($fichier, $md);
 }
 
+/**
+ * Haute saison (R5), bornes incluses : 15 juillet → 15 septembre, 15 décembre → 5 janvier.
+ * Chaque borne est testée avec le jour d'avant ou d'après.
+ */
+$testDatesChaudes = [
+    '2027-07-14' => false, '2027-07-15' => true, '2027-08-01' => true,
+    '2027-09-15' => true, '2027-09-16' => false,
+    '2027-12-14' => false, '2027-12-15' => true, '2027-12-31' => true,
+    '2028-01-01' => true, '2028-01-05' => true, '2028-01-06' => false,
+    '2027-03-10' => false, '2027-05-01' => false,
+];
+
+/**
+ * Séjours : au moins une nuit en haute saison ? Le départ n'est pas une nuit.
+ * Les séjours terminés des clients du seed sont inclus, car R9 boucle dessus.
+ */
+$testSejoursChauds = [
+    'A : 4 → 7 février 2027' => ['debut' => '2027-02-04', 'fin' => '2027-02-07', 'attendu' => false],
+    'E : 13 → 18 juillet 2027' => ['debut' => '2027-07-13', 'fin' => '2027-07-18', 'attendu' => true],
+    'départ le 15 juillet (nuit du 15 exclue)' => ['debut' => '2027-07-12', 'fin' => '2027-07-15', 'attendu' => false],
+    'arrivée le 15 septembre' => ['debut' => '2027-09-15', 'fin' => '2027-09-18', 'attendu' => true],
+    'arrivée le 16 septembre' => ['debut' => '2027-09-16', 'fin' => '2027-09-19', 'attendu' => false],
+    'H : 28 décembre → 3 janvier' => ['debut' => '2027-12-28', 'fin' => '2028-01-03', 'attendu' => true],
+    'Faly : 5 → 9 août 2025' => ['debut' => '2025-08-05', 'fin' => '2025-08-09', 'attendu' => true],
+    'Faly : 7 → 10 septembre 2026' => ['debut' => '2026-09-07', 'fin' => '2026-09-10', 'attendu' => true],
+    'Faly : 3 → 6 novembre 2025' => ['debut' => '2025-11-03', 'fin' => '2025-11-06', 'attendu' => false],
+    'Rakoto : 2 → 5 mars 2026' => ['debut' => '2026-03-02', 'fin' => '2026-03-05', 'attendu' => false],
+    'Rakoto : 10 → 13 juin 2026' => ['debut' => '2026-06-10', 'fin' => '2026-06-13', 'attendu' => false],
+];
+
+function testIsDateChaude($testData): array
+{
+    $tester = new DatesTest();
+    $lignes = [];
+    foreach ($testData as $date => $attendu) {
+        $obtenu = $tester->testIsDateChaude($date);
+        $lignes[] = [$obtenu === $attendu ? 'OK' : 'ECHEC', $date, var_export($attendu, true), var_export($obtenu, true)];
+    }
+    return ['titre' => 'Nuit en haute saison (isDateChaude)', 'colonnes' => ['Résultat', 'Nuit', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
+}
+
+function testIsDateChaudeArray($testData): array
+{
+    $tester = new DatesTest();
+    $lignes = [];
+    foreach ($testData as $nom => $data) {
+        $obtenu = $tester->testIsDateChaudeArray($data['debut'], $data['fin']);
+        $lignes[] = [
+            $obtenu === $data['attendu'] ? 'OK' : 'ECHEC', $nom,
+            $data['debut'] . ' → ' . $data['fin'],
+            var_export($data['attendu'], true), var_export($obtenu, true),
+        ];
+    }
+    return ['titre' => 'Séjour avec une nuit en haute saison (isDateChaudeArray)', 'colonnes' => ['Résultat', 'Cas', 'Séjour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
+}
+
 rapporter([
     testChevauvement($testChevauchement),
     testReductionDuree($testChevauchement),
     testReductionFidelite($testReductions),
     testTotalReduction($testReductions),
+    testIsDateChaude($testDatesChaudes),
+    testIsDateChaudeArray($testSejoursChauds),
 ], __DIR__ . '/resultats.md');
