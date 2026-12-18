@@ -11,3 +11,4 @@
 - [ ] Creer la classe ReservationTest()
   - [ ] Tester la fonction checkSuperposition avec un resultat attendu et dire si c'est faux ou non 
   
+ - [ ] Demander des donnees test a claude  
