@@ -20,16 +20,16 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
 | 1 | 12h57 |Claude Code, Opus 5.5 | Comment je run un script a part php qui utilise les classes du framework  | include autoload du vendor : gardee |rien | run le script | `48c5558` |
-| 2 | | | | | | | |
+| 2 | 15h15 |Claude Code, Opus 5.5 |Copier mon modele de test pour d'autres fonctions |Faire un tableau de resultat:Modifier  |Output dans fichier md pour etre lisible non terminal | `php src/test/Test.php` puis lecture de `resultats.md` : chevauchement 14/14, durée 14/14, fidélité 6/9 et remise retenue 7/9 (les échecs ont révélé le bug de la fidélité) | `874d8b6` |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
+1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré : Il utilise des fonctions bizarre de string pour printe des resultats de test 
 2. Une chose comprise grâce à elle : Pour utiliser les classes du frammework,  on peut utiliser l'autoload plutot que les imports par chemin ,l'autoload resoud le namespace 
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle : R12
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
