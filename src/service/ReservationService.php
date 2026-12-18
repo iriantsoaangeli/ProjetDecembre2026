@@ -70,6 +70,20 @@ class ReservationService
                 return 0;
     }
 
+    public function getReductionFidelite(string $email){
+        $sejours = $this->reservationModel->getSejourByEmail($email, date('Y-m-d'));
+        foreach ($sejours as $sejour) {
+            if (Dates::isDateChaudeArray($sejour['arrivee'], $sejour['depart'])) {
+                return 0;
+            }
+        }
+        if (count($sejours) >= 2) 
+            return 0.05;
+        if (count($sejours) >= 5) 
+            return 0.08;
+        return 0;
+    }
+
     public static function saisonPourcentage(string $nuit): int{
         $md = substr($nuit, 5);
         //haute 15/07 → 15/09, et 15/12 → 05/01 (passe d'une année à l'autre)
@@ -84,7 +98,7 @@ class ReservationService
         return 100;
     }
 
-    public function getTotalReductionDuree(array $reservation): float
+    public function getTotalReduction(array $reservation): float
     {
         $reduction = [];
         $reduction[] = $this->getReductionDuree($reservation);

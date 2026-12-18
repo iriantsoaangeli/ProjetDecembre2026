@@ -20,8 +20,8 @@
 
 ## R9 :Remise de fidélité : 5 % pour un client ayant au moins 2 séjours terminés, 8 % à partir de 5 séjours terminés. Elle ne s'applique pas si au moins une nuit du séjour est de haute saison. Un séjour terminé est une réservation CONFIRMEE dont le départ est à la date du jour ou avant. Le courriel identifie le client (majuscules et espaces autour ignorés).
 
-- [ ] Modifier date pour pouvoir check le jour chauds
-- [ ] Dan reservationService 
-  - [ ] getReductionFidelite(int $id):array
-- [ ] Model Reservation 
-  - [ ] Fonction getSejoursHautesSaison($id):array
+- [x] Modifier date pour pouvoir check le jour chauds
+- [x] Dans reservationService 
+  - [x] getReductionFidelite(string $email):array
+- [x] Model Reservation 
+  - [x] Fonction getAllSejour(email)
