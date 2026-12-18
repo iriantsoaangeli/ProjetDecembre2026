@@ -141,6 +141,24 @@ class ReservationService
         return $prixTotal;
     }
 
+    /**
+     * R10 : remise en ariary = sous_total × pourcentage / 100, arrondie à l'ariary le plus proche (0,5 vers le haut).
+     * Le taux (ex. 0.10) est ramené en pourcentage entier pour calculer sans erreur d'arrondi des floats.
+     */
+    public function getRemise(array $reservation): int
+    {
+        $sousTotal = $this->calculerPrixTotal($reservation['id_bungalow'], $reservation['arrivee'], $reservation['depart']);
+        $pourcentage = (int) round($this->getTotalReduction($reservation) * 100);
+        return intdiv($sousTotal * $pourcentage + 50, 100);
+    }
+
+    /** Net = sous-total (somme des nuits) − remise, hors taxe. */
+    public function getNet(array $reservation): int
+    {
+        $sousTotal = $this->calculerPrixTotal($reservation['id_bungalow'], $reservation['arrivee'], $reservation['depart']);
+        return $sousTotal - $this->getRemise($reservation);
+    }
+
     public function getSejourMinimal(string $arrivee, string $depart): int
     {
         $haute = false;
