@@ -5,6 +5,7 @@ namespace Bungalows\service;
 use Bungalows\exceptions\ReservationException;
 use Bungalows\model\Bungalow;
 use Bungalows\model\Reservation;
+use Bungalows\Dates;
 class ReservationService
 {
 
@@ -42,8 +43,18 @@ class ReservationService
     public function checkCapacite(int $idBungalow, int $adultes, int $enfants): bool
     {
         $capacite = $this->bungalowModel->getCapaciteById(($idBungalow));
-        $places = $adultes + ceil($enfants/2);
+        $places = $adultes + (int) ceil($enfants/2);
 
         return $places <= $capacite;
+    }
+
+    public function hasAdultes(int $adultes): bool
+    {
+        return $adultes >= 1;
+    }
+
+    public function checkDureeSejour(string $arrivee, string $depart): bool
+    {
+        return Dates::ecartJours($arrivee, $depart) <= 30;
     }
 }
