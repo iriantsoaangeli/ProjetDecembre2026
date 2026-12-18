@@ -4,7 +4,8 @@ namespace Bungalows\model;
 
 use Bungalows\Base;
 
-class Bungalow {
+class Bungalow
+{
     public function getAll(): array|null
     {
         $db = Base::ouvrir();
@@ -26,6 +27,12 @@ class Bungalow {
         $stmt->execute([':id' => $id]);
         return (int) $stmt->fetchColumn();
     }
-}
 
-?>
+    public function getPrixById(int $id): float
+    {
+        $db = Base::ouvrir();
+        $stmt = $db->prepare('SELECT prix FROM bungalow WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        return (float) $stmt->fetchColumn();
+    }
+}
