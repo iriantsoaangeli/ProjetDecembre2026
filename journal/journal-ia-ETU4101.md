@@ -26,6 +26,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 5 | ~14h25 | Claude Code, Claude Opus 5.5 | Saison haute/moyenne avec le cas 15/12 → 05/01 | Modifiée | Condition d'hiver corrigée après relecture | 14 bornes testées | `e117547` |
 | 6 | ~14h50 | Claude Code, Claude Opus 5.5 | Calcul du prix total (R6) | Modifiée | Noms de fonctions changés | Jeu d'essai A : 612 000 | `b10665e` |
 | 7 | ~15h20 | Claude Code, Claude Opus 5.5 | Séjour minimal (R7) | Gardée | `checkSejourMin` renommée | 3 cas de l'énoncé | `9fd45ad` |
+| 8 | ~15h55 | Claude Code, Claude Opus 5.5 | Pénalité d'annulation avec seuils doublés (R13, R14) | Gardée (code écrit par l'IA) | — | 7 jeux d'essai + question 5 | `cbfeb40` |
+| 9 | ~16h00 | Claude Code, Claude Opus 5.5 | Refus d'annulation et `Reservation::annuler` | Gardée (code écrit par l'IA) | — | 4 refus ; ligne ANNULEE en base | `bc786da` |
+| 10 | ~16h00 | Claude Code, Claude Opus 5.5 | Découpage en TarifService et AnnulationService | Gardée (code écrit par l'IA) | — | 10 groupes de tests OK | `bb2047b` |
 
 ## Bilan personnel (trois à cinq lignes)
 

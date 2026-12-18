@@ -31,6 +31,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 11 | 18/12 14h56 | 2 | Week-end et prix total (R6) | `b10665e` | Vanille ven. 05/02/2027 = 216 000 ; A = 612 000 | |
 | 12 | 18/12 15h05 | 2 | Correctifs nom de fonction et colonne | `dac42e6` | Prix total OK | |
 | 13 | 18/12 15h26 | 2 | Séjour minimal (R7) | `9fd45ad` | 24→27/12 : refus ; 14→16/07 : refus ; 20→23/12 : ok | |
+| 14 | 18/12 16h01 | 3 | TarifService (découpage du service) | `bb2047b` | 10 groupes de tests OK | Borne 01-05 corrigée |
+| 15 | 18/12 16h01 | 3 | Annulation (R13, R14) et refus | `cbfeb40` | 7 jeux d'essai d'annulation ; 4 refus | |
+| 16 | 18/12 16h01 | 3 | Tests adaptés aux nouveaux services | `d933f39` | 10 groupes de tests OK | |
+| 17 | 18/12 16h02 | 3 | Allègement de ReservationService | `b0ebd43` | R3, R7 OK | |
+| 18 | 18/12 16h02 | 3 | Requête d'annulation (`Reservation::annuler`) | `bc786da` | Rés. 3 le 03/01 : ANNULEE, 136 800 / 200 | |
 
 ## Relectures croisées
 
