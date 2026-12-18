@@ -101,44 +101,58 @@ $testChevauchement = [
 
 /**
  * Cas de test pour les remises, repris des exemples du devis de l'énoncé (A à H).
- * Les séjours terminés sont lus dans data/bungalows.sqlite, à la date réelle du jour.
+ * Les séjours terminés sont lus dans data/bungalows.sqlite, à la date 'aujourdhui' du cas.
  * Taux attendus : 0, 0.05, 0.08, 0.10 ou 0.15.
  */
 $testReductions = [
     'A : 3 nuits, inconnu' => [
         'reservation' => ['email' => 'inconnu@exemple.mg', 'arrivee' => '2027-02-04', 'depart' => '2027-02-07'],
+        'aujourdhui' => '2026-12-18',
         'duree_attendu' => 0, 'fidelite_attendu' => 0, 'total_attendu' => 0,
     ],
     'B : 7 nuits, inconnu' => [
         'reservation' => ['email' => 'inconnu@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-15'],
+        'aujourdhui' => '2026-12-18',
         'duree_attendu' => 0.10, 'fidelite_attendu' => 0, 'total_attendu' => 0.10,
     ],
     'C : 7 nuits, Faly (durée l\'emporte)' => [
         'reservation' => ['email' => 'faly@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-15'],
+        'aujourdhui' => '2026-12-18',
         'duree_attendu' => 0.10, 'fidelite_attendu' => 0.08, 'total_attendu' => 0.10,
     ],
     'D : 5 nuits, Faly' => [
         'reservation' => ['email' => 'faly@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-13'],
+        'aujourdhui' => '2026-12-18',
         'duree_attendu' => 0, 'fidelite_attendu' => 0.08, 'total_attendu' => 0.08,
     ],
     'D2 : 5 nuits, Rakoto' => [
         'reservation' => ['email' => 'rakoto@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-13'],
+        'aujourdhui' => '2026-12-18',
         'duree_attendu' => 0, 'fidelite_attendu' => 0.05, 'total_attendu' => 0.05,
     ],
     'E : 5 nuits en juillet, Faly (haute saison)' => [
         'reservation' => ['email' => 'faly@exemple.mg', 'arrivee' => '2027-07-13', 'depart' => '2027-07-18'],
+        'aujourdhui' => '2026-12-18',
         'duree_attendu' => 0, 'fidelite_attendu' => 0, 'total_attendu' => 0,
     ],
     'D2 en juillet : Rakoto (haute saison)' => [
         'reservation' => ['email' => 'rakoto@exemple.mg', 'arrivee' => '2027-07-13', 'depart' => '2027-07-18'],
+        'aujourdhui' => '2026-12-18',
         'duree_attendu' => 0, 'fidelite_attendu' => 0, 'total_attendu' => 0,
     ],
     'F : 14 nuits, inconnu' => [
         'reservation' => ['email' => 'inconnu@exemple.mg', 'arrivee' => '2027-03-01', 'depart' => '2027-03-15'],
+        'aujourdhui' => '2026-12-18',
         'duree_attendu' => 0.15, 'fidelite_attendu' => 0, 'total_attendu' => 0.15,
     ],
     'H : 6 nuits à Noël, inconnu' => [
         'reservation' => ['email' => 'inconnu@exemple.mg', 'arrivee' => '2027-12-28', 'depart' => '2028-01-03'],
+        'aujourdhui' => '2026-12-18',
+        'duree_attendu' => 0, 'fidelite_attendu' => 0, 'total_attendu' => 0,
+    ],
+    'D2 au 1er janvier 2026 : Rakoto sans séjour terminé' => [
+        'reservation' => ['email' => 'rakoto@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-13'],
+        'aujourdhui' => '2026-01-01',
         'duree_attendu' => 0, 'fidelite_attendu' => 0, 'total_attendu' => 0,
     ],
 ];
@@ -190,15 +204,15 @@ function testReductionFidelite($testData): array
     $tester = new ReservationTest();
     $lignes = [];
     foreach ($testData as $nom => $data) {
-        $obtenu = $tester->testReductionFidelite($data['reservation']);
+        $obtenu = $tester->testReductionFidelite($data['reservation'], $data['aujourdhui']);
         $lignes[] = [
             $obtenu == $data['fidelite_attendu'] ? 'OK' : 'ECHEC', $nom,
             $data['reservation']['email'],
-            $data['reservation']['arrivee'] . ' → ' . $data['reservation']['depart'],
+            $data['reservation']['arrivee'] . ' → ' . $data['reservation']['depart'], $data['aujourdhui'],
             $data['fidelite_attendu'], $obtenu,
         ];
     }
-    return ['titre' => 'Remise de fidélité (R9)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
+    return ['titre' => 'Remise de fidélité (R9)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Date du jour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
 }
 
 function testTotalReduction($testData): array
@@ -206,15 +220,15 @@ function testTotalReduction($testData): array
     $tester = new ReservationTest();
     $lignes = [];
     foreach ($testData as $nom => $data) {
-        $obtenu = $tester->testTotalReduction($data['reservation']);
+        $obtenu = $tester->testTotalReduction($data['reservation'], $data['aujourdhui']);
         $lignes[] = [
             $obtenu == $data['total_attendu'] ? 'OK' : 'ECHEC', $nom,
             $data['reservation']['email'],
-            $data['reservation']['arrivee'] . ' → ' . $data['reservation']['depart'],
+            $data['reservation']['arrivee'] . ' → ' . $data['reservation']['depart'], $data['aujourdhui'],
             $data['total_attendu'], $obtenu,
         ];
     }
-    return ['titre' => 'Remise retenue (R10)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
+    return ['titre' => 'Remise retenue (R10)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Date du jour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
 }
 
 /**
@@ -361,7 +375,7 @@ function testRemise($testData): array
     $lignes = [];
     foreach ($testData as $cas => $data) {
         $r = $data['reservation'];
-        $obtenu = $tester->testRemise($r);
+        $obtenu = $tester->testRemise($r, $data['aujourdhui']);
         $lignes[] = [
             $obtenu === $data['remise'] ? 'OK' : 'ECHEC', $cas, $r['email'],
             $r['arrivee'] . ' → ' . $r['depart'], $data['aujourdhui'],
@@ -377,7 +391,7 @@ function testNet($testData): array
     $lignes = [];
     foreach ($testData as $cas => $data) {
         $r = $data['reservation'];
-        $obtenu = $tester->testNet($r);
+        $obtenu = $tester->testNet($r, $data['aujourdhui']);
         $lignes[] = [
             $obtenu === $data['net'] ? 'OK' : 'ECHEC', $cas, $r['email'],
             $r['arrivee'] . ' → ' . $r['depart'], $data['aujourdhui'],
@@ -403,6 +417,50 @@ function testAcompte($testData): array
     return ['titre' => 'Acompte (R12)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Date du jour', 'Attendu (Ar)', 'Obtenu (Ar)'], 'lignes' => $lignes];
 }
 
+/**
+ * Réservation (R15) : jeux d'essai de disponibilité du niveau 1 et de réservation du niveau 3.
+ * Les cas s'enchaînent sur la même base : le dernier réserve un séjour déjà pris par l'avant-dernier.
+ * Bungalows : 1 = Ylang, 2 = Vanille. Date du jour 2026-12-18.
+ * 'attendu' : 'refus', ou les montants enregistrés [net, taxe, verse] (null = accepté, montants non vérifiés).
+ */
+$testReservations = [
+    'Ylang 14 → 16 janvier : séjour de Rasoa' => ['demande' => ['id_bungalow' => 1, 'arrivee' => '2027-01-14', 'depart' => '2027-01-16'], 'attendu' => 'refus'],
+    'Ylang 13 → 15 janvier : une nuit en commun' => ['demande' => ['id_bungalow' => 1, 'arrivee' => '2027-01-13', 'depart' => '2027-01-15'], 'attendu' => 'refus'],
+    'Ylang 12 → 16 janvier' => ['demande' => ['id_bungalow' => 1, 'arrivee' => '2027-01-12', 'depart' => '2027-01-16'], 'attendu' => 'refus'],
+    'Ylang 16 → 18 janvier : arrivée le jour d\'un départ' => ['demande' => ['id_bungalow' => 1, 'arrivee' => '2027-01-16', 'depart' => '2027-01-18'], 'attendu' => null],
+    'Vanille 2 → 4 mars : fermeture' => ['demande' => ['id_bungalow' => 2, 'arrivee' => '2027-03-02', 'depart' => '2027-03-04'], 'attendu' => 'refus'],
+    'Vanille 27 février → 1er mars : départ le jour de la fermeture' => ['demande' => ['id_bungalow' => 2, 'arrivee' => '2027-02-27', 'depart' => '2027-03-01'], 'attendu' => null],
+    'Vanille 8 → 10 mars : arrivée le jour de la réouverture' => ['demande' => ['id_bungalow' => 2, 'arrivee' => '2027-03-08', 'depart' => '2027-03-10'], 'attendu' => null],
+    'Vanille 10 → 15 août, inconnu' => ['demande' => ['id_bungalow' => 2, 'arrivee' => '2027-08-10', 'depart' => '2027-08-15'], 'attendu' => [1458000, 20000, 438000]],
+    'Vanille 10 → 15 août, une 2e fois' => ['demande' => ['id_bungalow' => 2, 'arrivee' => '2027-08-10', 'depart' => '2027-08-15'], 'attendu' => 'refus'],
+];
+
+function testReserver($testData): array
+{
+    $tester = new ReservationTest();
+    // Base neuve en mémoire : les tests n'écrivent jamais dans data/bungalows.sqlite.
+    $db = \Bungalows\Base::enMemoire();
+    $db->exec(file_get_contents(__DIR__ . '/../../seed.sql'));
+    $client = ['nom_client' => 'Client Test', 'email' => 'inconnu@exemple.mg', 'adultes' => 2, 'enfants' => 0];
+
+    $lignes = [];
+    foreach ($testData as $cas => $data) {
+        $d = $data['demande'] + $client;
+        $obtenu = $tester->testReserver($d, '2026-12-18', $db);
+        if ($obtenu !== 'refus') {
+            $ligne = (new \Bungalows\model\Reservation())->getById($obtenu, $db);
+            $obtenu = [$ligne['net'], $ligne['taxe'], $ligne['verse']];
+        }
+        $ok = $data['attendu'] === null ? $obtenu !== 'refus' : $obtenu === $data['attendu'];
+        $affiche = fn($v) => $v === null ? 'accepté' : (is_array($v) ? 'net ' . implode(', taxe ', array_slice($v, 0, 2)) . ', versé ' . $v[2] : $v);
+        $lignes[] = [
+            $ok ? 'OK' : 'ECHEC', $cas, $d['arrivee'] . ' → ' . $d['depart'],
+            $affiche($data['attendu']), $obtenu === 'refus' ? 'refus' : $affiche($obtenu),
+        ];
+    }
+    return ['titre' => 'Réservation (R15)', 'colonnes' => ['Résultat', 'Cas', 'Séjour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
+}
+
 rapporter([
     testChevauvement($testChevauchement),
     testReductionDuree($testChevauchement),
@@ -414,4 +472,5 @@ rapporter([
     testRemise($testPrix),
     testNet($testPrix),
     testAcompte($testPrix),
+    testReserver($testReservations),
 ], __DIR__ . '/resultats.md');

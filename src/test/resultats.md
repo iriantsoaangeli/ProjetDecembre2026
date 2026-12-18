@@ -1,6 +1,6 @@
 # Résultats des tests
 
-Lancés le 2026-12-18 12:53
+Lancés le 2026-12-18 13:18
 
 ## Chevauchement : 14/14 passés
 
@@ -40,33 +40,35 @@ Lancés le 2026-12-18 12:53
 | OK | r1 de 14 nuits : 15 % | 2026-03-01 → 2026-03-15 | 0.15 | 0.15 |
 | OK | r1 de 20 nuits chevauche r2 : 15 % | 2026-03-01 → 2026-03-21 | 0.15 | 0.15 |
 
-## Remise de fidélité (R9) : 9/9 passés
+## Remise de fidélité (R9) : 10/10 passés
 
-| Résultat | Cas | Client | Séjour | Attendu | Obtenu |
-|---|---|---|---|---|---|
-| OK | A : 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 0 | 0 |
-| OK | B : 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 0 | 0 |
-| OK | C : 7 nuits, Faly (durée l'emporte) | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 0.08 | 0.08 |
-| OK | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 0.08 | 0.08 |
-| OK | D2 : 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 0.05 | 0.05 |
-| OK | E : 5 nuits en juillet, Faly (haute saison) | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
-| OK | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
-| OK | F : 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 0 | 0 |
-| OK | H : 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 0 | 0 |
+| Résultat | Cas | Client | Séjour | Date du jour | Attendu | Obtenu |
+|---|---|---|---|---|---|---|
+| OK | A : 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2026-12-18 | 0 | 0 |
+| OK | B : 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 0 | 0 |
+| OK | C : 7 nuits, Faly (durée l'emporte) | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 0.08 | 0.08 |
+| OK | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 0.08 | 0.08 |
+| OK | D2 : 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 0.05 | 0.05 |
+| OK | E : 5 nuits en juillet, Faly (haute saison) | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 2026-12-18 | 0 | 0 |
+| OK | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 2026-12-18 | 0 | 0 |
+| OK | F : 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 2026-12-18 | 0 | 0 |
+| OK | H : 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 2026-12-18 | 0 | 0 |
+| OK | D2 au 1er janvier 2026 : Rakoto sans séjour terminé | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-01-01 | 0 | 0 |
 
-## Remise retenue (R10) : 9/9 passés
+## Remise retenue (R10) : 10/10 passés
 
-| Résultat | Cas | Client | Séjour | Attendu | Obtenu |
-|---|---|---|---|---|---|
-| OK | A : 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 0 | 0 |
-| OK | B : 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 0.1 | 0.1 |
-| OK | C : 7 nuits, Faly (durée l'emporte) | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 0.1 | 0.1 |
-| OK | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 0.08 | 0.08 |
-| OK | D2 : 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 0.05 | 0.05 |
-| OK | E : 5 nuits en juillet, Faly (haute saison) | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
-| OK | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
-| OK | F : 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 0.15 | 0.15 |
-| OK | H : 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 0 | 0 |
+| Résultat | Cas | Client | Séjour | Date du jour | Attendu | Obtenu |
+|---|---|---|---|---|---|---|
+| OK | A : 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2026-12-18 | 0 | 0 |
+| OK | B : 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 0.1 | 0.1 |
+| OK | C : 7 nuits, Faly (durée l'emporte) | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 0.1 | 0.1 |
+| OK | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 0.08 | 0.08 |
+| OK | D2 : 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 0.05 | 0.05 |
+| OK | E : 5 nuits en juillet, Faly (haute saison) | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 2026-12-18 | 0 | 0 |
+| OK | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 2026-12-18 | 0 | 0 |
+| OK | F : 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 2026-12-18 | 0.15 | 0.15 |
+| OK | H : 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 2026-12-18 | 0 | 0 |
+| OK | D2 au 1er janvier 2026 : Rakoto sans séjour terminé | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-01-01 | 0 | 0 |
 
 ## Nuit en haute saison (isDateChaude) : 13/13 passés
 
@@ -163,3 +165,17 @@ Lancés le 2026-12-18 12:53
 | OK | H : Vanille 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 2026-12-18 | 519000 | 519000 |
 | OK | A réservé 7 jours avant (30 %) | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2027-01-28 | 184000 | 184000 |
 | OK | A réservé 6 jours avant (net entier) | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2027-01-29 | 612000 | 612000 |
+
+## Réservation (R15) : 9/9 passés
+
+| Résultat | Cas | Séjour | Attendu | Obtenu |
+|---|---|---|---|---|
+| OK | Ylang 14 → 16 janvier : séjour de Rasoa | 2027-01-14 → 2027-01-16 | refus | refus |
+| OK | Ylang 13 → 15 janvier : une nuit en commun | 2027-01-13 → 2027-01-15 | refus | refus |
+| OK | Ylang 12 → 16 janvier | 2027-01-12 → 2027-01-16 | refus | refus |
+| OK | Ylang 16 → 18 janvier : arrivée le jour d'un départ | 2027-01-16 → 2027-01-18 | accepté | net 264000, taxe 8000, versé 80000 |
+| OK | Vanille 2 → 4 mars : fermeture | 2027-03-02 → 2027-03-04 | refus | refus |
+| OK | Vanille 27 février → 1er mars : départ le jour de la fermeture | 2027-02-27 → 2027-03-01 | accepté | net 396000, taxe 8000, versé 119000 |
+| OK | Vanille 8 → 10 mars : arrivée le jour de la réouverture | 2027-03-08 → 2027-03-10 | accepté | net 360000, taxe 8000, versé 108000 |
+| OK | Vanille 10 → 15 août, inconnu | 2027-08-10 → 2027-08-15 | net 1458000, taxe 20000, versé 438000 | net 1458000, taxe 20000, versé 438000 |
+| OK | Vanille 10 → 15 août, une 2e fois | 2027-08-10 → 2027-08-15 | refus | refus |

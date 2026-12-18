@@ -14,8 +14,8 @@ class ReservationTest
     {
         $this->reservationModel = new \Bungalows\model\Reservation();
         $bungalowModel = new \Bungalows\model\Bungalow();
-        $this->reservationService = new ReservationService($this->reservationModel, $bungalowModel);
         $this->tarifService = new TarifService($this->reservationModel, $bungalowModel, new \Bungalows\model\MajorationJour());
+        $this->reservationService = new ReservationService($this->reservationModel, $bungalowModel, $this->tarifService);
     }
     /** Une ligne de `reservation` telle que la renvoie fetch() en FETCH_ASSOC (copie de la 1re ligne de seed.sql). */
     function getDataSet(): array
@@ -40,15 +40,15 @@ class ReservationTest
     }
 
     /** Taux de remise de fidélité (R9) du client, ex. 0.05 pour 5 %. Lit la base. */
-    public function testReductionFidelite(array $reservation): int|float
+    public function testReductionFidelite(array $reservation, string $aujourdhui): int|float
     {
-        return $this->tarifService->getReductionFidelite($reservation);
+        return $this->tarifService->getReductionFidelite($reservation, $aujourdhui);
     }
 
     /** Taux de remise retenu (R10) : la plus forte des deux. Lit la base. */
-    public function testTotalReduction(array $reservation): int|float
+    public function testTotalReduction(array $reservation, string $aujourdhui): int|float
     {
-        return $this->tarifService->getTotalReduction($reservation);
+        return $this->tarifService->getTotalReduction($reservation, $aujourdhui);
     }
 
     /** Taxe de séjour (R11) en ariary. */
@@ -58,20 +58,30 @@ class ReservationTest
     }
 
     /** Remise en ariary (R10). Lit la base. */
-    public function testRemise(array $reservation): int
+    public function testRemise(array $reservation, string $aujourdhui): int
     {
-        return $this->tarifService->getRemise($reservation);
+        return $this->tarifService->getRemise($reservation, $aujourdhui);
     }
 
     /** Net = sous-total − remise, hors taxe. Lit la base. */
-    public function testNet(array $reservation): int
+    public function testNet(array $reservation, string $aujourdhui): int
     {
-        return $this->tarifService->getNet($reservation);
+        return $this->tarifService->getNet($reservation, $aujourdhui);
     }
 
     /** Acompte payé en ligne (R12). Lit la base. */
     public function testAcompte(array $reservation, string $aujourdhui): int
     {
         return $this->tarifService->getAcompte($reservation, $aujourdhui);
+    }
+
+    /** Réservation (R15) sur la base $db : renvoie l'id créé, ou 'refus' si le bungalow est occupé. */
+    public function testReserver(array $demande, string $aujourdhui, \PDO $db): int|string
+    {
+        try {
+            return $this->reservationService->reserver($demande, $aujourdhui, $db);
+        } catch (\Bungalows\exceptions\ReservationException $e) {
+            return 'refus';
+        }
     }
 }
