@@ -101,34 +101,33 @@ $testChevauchement = [
 function testChevauvement($testData)
 {
     $tester = new ReservationTest();
-    $val= [] ;
-    foreach ($testData as $col => $data) {
+    echo "resultat,r1_arrivee,r1_depart,r2_arrivee,r2_depart,chevauchable\n";
+    foreach ($testData as $data) {
         try {
             $tester->testChevauchement($data['r1'], $data['r2']);
-            $val[$col] = false;
+            $chevauchable = false;
         } catch (\Exception $e) {
-            $val[$col] = true;
+            $chevauchable = true;
         }
-    }
-
-    foreach ($testData as $col => $data) {
-        $ok = $val[$col] === $data['chevauchable'] ? 'OK' : 'ECHEC';
-        echo $ok . ' | ' . $col . ' | attendu: ' . var_export($data['chevauchable'], true) . ' | obtenu: ' . var_export($val[$col], true) . "\n";
+        $ok = $chevauchable === $data['chevauchable'] ? 'OK' : 'ECHEC';
+        echo $ok . ',' . $data['r1']['arrivee'] . ',' . $data['r1']['depart'] . ','
+            . $data['r2']['arrivee'] . ',' . $data['r2']['depart'] . ','
+            . var_export($chevauchable, true) . "\n";
     }
 }
 
 function testReductionDuree($testData)
 {
     $tester = new ReservationTest();
-    foreach ($testData as $col => $data) {
-        $obtenu = $tester->testReductionDuree($data['r1']);
+    echo "resultat,arrivee,depart,reduction\n";
+    foreach ($testData as $data) {
+        $reduction = $tester->testReductionDuree($data['r1']);
         // == et non === : 0 (int) et 0.0 (float) doivent être égaux.
-        $ok = $obtenu == $data['reduction_duree_attendu'] ? 'OK' : 'ECHEC';
-        echo $ok . ' | ' . $col . ' | attendu: ' . var_export($data['reduction_duree_attendu'], true) . ' | obtenu: ' . var_export($obtenu, true) . "\n";
+        $ok = $reduction == $data['reduction_duree_attendu'] ? 'OK' : 'ECHEC';
+        echo $ok . ',' . $data['r1']['arrivee'] . ',' . $data['r1']['depart'] . ',' . $reduction . "\n";
     }
 }
 
-echo "--- Chevauchement ---\n";
 testChevauvement($testChevauchement);
-echo "--- Reduction de duree (r1) ---\n";
+echo "\n";
 testReductionDuree($testChevauchement);
