@@ -8,7 +8,7 @@
 - [ ] Creer l'exception ReservationException
 - [x] Creer la classe ReservationService
     - [ ] Implementer la fonction checkSuperposition($reservation1 : array, $reservation2 : array):void throw new ReservationException
-- [ ] Creer la classe ReservationTest()
+- [ ] Creer la classe ReservationTest() INDEPENDANT DE L'APP
   - [ ] Tester la fonction checkSuperposition avec un resultat attendu et dire si c'est faux ou non 
   
  - [ ] Demander des donnees test a claude  
