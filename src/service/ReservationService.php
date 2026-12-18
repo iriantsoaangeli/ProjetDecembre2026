@@ -81,7 +81,7 @@ class ReservationService
         return 100;
     }
 
-    public function getTotalReductionDuree(array $reservation): float
+    public function getTotalReduction(array $reservation): float
     {
         $reduction = [];
         $reduction[] = $this->getReductionDuree($reservation);
