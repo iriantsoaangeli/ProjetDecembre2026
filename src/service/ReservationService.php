@@ -4,6 +4,7 @@ namespace Bungalows\service;
 
 use Bungalows\exceptions\ReservationException;
 use Bungalows\model\Bungalow;
+use Bungalows\model\MajorationJour;
 use Bungalows\model\Reservation;
 use Bungalows\Dates;
 class ReservationService
@@ -11,10 +12,12 @@ class ReservationService
 
     private Reservation $reservationModel;
     private Bungalow $bungalowModel;
-    public function __construct(Reservation $reservationModel, Bungalow $bungalowModel)
+    private MajorationJour $majorationModel;
+    public function __construct(Reservation $reservationModel, Bungalow $bungalowModel, MajorationJour $majorationModel)
     {
         $this->reservationModel = $reservationModel;
         $this->bungalowModel = $bungalowModel;
+        $this->majorationModel = $majorationModel;
     }
     /**
      * Lance une exception si r1 et r2 occupent le même bungalow pour au moins une nuit.
@@ -86,6 +89,28 @@ class ReservationService
         $reduction = [];
         $reduction[] = $this->getReductionDuree($reservation);
         return array_sum($reduction);
+    }
+
+    public function weekEndPourcentage(string $nuit): int
+    {
+        $jour = (int) date('N', strtotime($nuit));
+        return $this->majorationModel->getPourcentage($jour);
+    }
+
+    public function prixNuit(int $base, string $nuit): int
+    {
+        $brut = $base * self::saisonPourcentage($nuit) * $this->weekEndPourcentage($nuit);
+        return intdiv($brut + 5000, 10000); // diviser par 10000 et arrondir 0,5 plus haut
+    }
+
+    public function calculerPrixTotal(int $idBungalow, string $arrivee, string $depart): int
+    {
+        $base = $this->bungalowModel->getPrixByBaseId($idBungalow);
+        $prixTotal = 0;
+        foreach(Dates::nuits($arrivee, $depart) as $nuit) {
+            $prixTotal += $this->prixNuit($base, $nuit);
+        }
+        return $prixTotal;
     }
 }
 
