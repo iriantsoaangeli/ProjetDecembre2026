@@ -48,5 +48,12 @@ ATRETO MBOLA TSISY DUREE FA SUR SEJOUR DAHOLO
 
 ## R15 : Transactionner les reservation
 
-- [ ] Creer une fonction reserver dans le model Reservation
-- [ ] Modifier les fonctions qui utilisent un acces base pour prendre un $db ou pas 
+- [x] Modifier les fonctions qui utilisent un acces base pour prendre un $db ou pas
+- [x] Model Reservation : compterConflits($db, idBungalow, arrivee, depart, idIgnore) en SQL (reservations CONFIRMEE + fermetures)
+- [x] Model Reservation : inserer($db, reservation) qui renvoie l'id
+- [x] Service : reserver($demande, $aujourdhui, $db)
+  - [x] Calcul du devis avant la transaction (net, taxe, acompte)
+  - [x] BEGIN IMMEDIATE → compterConflits → refus (ReservationException) ou inserer → COMMIT
+  - [x] ROLLBACK dans tous les cas d'erreur, puis on relance l'exception
+- [x] Tests reserver dans Test.php (base temporaire, jamais data/bungalows.sqlite)
+- [ ] Plus tard : route POST /reserver, script concurrence.php
