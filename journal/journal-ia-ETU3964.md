@@ -2,7 +2,7 @@
 
 **Nom et prénom :** RAZAFINDRAVONONA Angeli Iriantsoa
 **Numéro étudiant :** ETU3964
-**Binôme avec :** LAM HINE YAN Randy Hary Narovana (ETU4101)
+**Binôme avec :** LAM HINE YAN Randy Harry Narovana (ETU4101)
 
 ## Règle
 
