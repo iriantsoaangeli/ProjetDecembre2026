@@ -102,14 +102,14 @@ class ReservationService
         return 100;
     }
 
-    public function getTotalReduction(array $reservation): float
+    public function getTotalReduction(array $reservation)
     {
         $reduction = [];
         $reduction[] = $this->getReductionDuree($reservation);
         $reduction[] = $this->getReductionFidelite($reservation['email']);
         $final = $reduction[1];
         foreach ($reduction as $key => $val) {
-            if ($reduction > $final)
+            if ($val > $final)
                 $final = $reduction;
         }
         return $final;
