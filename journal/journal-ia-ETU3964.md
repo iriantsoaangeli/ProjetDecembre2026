@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** RAZAFINDRAVONONA Angeli Iriantsoa
+**Numéro étudiant :** ETU3964
+**Binôme avec :** LAM HINE YAN Randy Hary Narovana (ETU4101)
 
 ## Règle
 
