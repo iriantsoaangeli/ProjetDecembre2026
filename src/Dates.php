@@ -81,4 +81,11 @@ final class Dates
     {
         return self::lire($depart) < self::lire($arrivee);
     }
+
+    public static function isDateChaude():array{
+        $rep = [] ;
+        $rep[] = 'basse';
+        $rep[] = '1';
+        return $rep;
+    }
 }
