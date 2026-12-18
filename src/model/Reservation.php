@@ -40,4 +40,26 @@ class Reservation
         return $stmt->fetchAll();
     }
 
+    /**
+     * Annulation logique (R13) : la ligne reste, le statut passe à ANNULEE,
+     * et la pénalité, le remboursement et la date d'annulation sont enregistrés.
+     * Renvoie false si aucune réservation CONFIRMEE ne porte cet id.
+     */
+    public function annuler(int $id, int $penalite, int $remboursement, string $dateAnnulation, ?PDO $db = null): bool
+    {
+        $db = $db ?? Base::ouvrir();
+        $stmt = $db->prepare(
+            "UPDATE reservation
+             SET statut = 'ANNULEE', penalite = :penalite, remboursement = :remboursement, annulee_le = :date
+             WHERE id = :id AND statut = 'CONFIRMEE'"
+        );
+        $stmt->execute([
+            ':penalite' => $penalite,
+            ':remboursement' => $remboursement,
+            ':date' => $dateAnnulation,
+            ':id' => $id,
+        ]);
+        return $stmt->rowCount() === 1;
+    }
+
 }
