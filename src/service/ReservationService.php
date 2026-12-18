@@ -72,18 +72,22 @@ class ReservationService
         return 0;
     }
 
-    public function getReductionFidelite(string $email)
+    /**
+     * R9 : 5 % à partir de 2 séjours terminés, 8 % à partir de 5.
+     * Pas de remise si une nuit du séjour DEMANDÉ est en haute saison ;
+     * les anciens séjours servent seulement à compter.
+     */
+    public function getReductionFidelite(array $reservation)
     {
-        $sejours = $this->reservationModel->getSejourByEmail($email, date('Y-m-d'));
-        foreach ($sejours as $sejour) {
-            if (Dates::isDateChaudeArray($sejour['arrivee'], $sejour['depart'])) {
-                return 0;
-            }
+        if (Dates::isDateChaudeArray($reservation['arrivee'], $reservation['depart'])) {
+            return 0;
         }
-        if (count($sejours) >= 2)
-            return 0.05;
+        $sejours = $this->reservationModel->getSejourByEmail($reservation['email'], date('Y-m-d'));
+        // Le plus grand seuil d'abord : sinon 5 séjours tomberaient dans « >= 2 ».
         if (count($sejours) >= 5)
             return 0.08;
+        if (count($sejours) >= 2)
+            return 0.05;
         return 0;
     }
 
@@ -106,7 +110,7 @@ class ReservationService
     {
         $reduction = [];
         $reduction[] = $this->getReductionDuree($reservation);
-        $reduction[] = $this->getReductionFidelite($reservation['email']);
+        $reduction[] = $this->getReductionFidelite($reservation);
         $final = $reduction[1];
         foreach ($reduction as $key => $val) {
             if ($val > $final)
