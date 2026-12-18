@@ -14,6 +14,14 @@
 - [x] Creer la classe ReservationTest
 
 ## R8 : Remise de longue durée sur le total des nuits : 10 % à partir de 7 nuits, 15 % à partir de 14 nuits
-- [ ] Dans ReservationService()
-  - [ ] Creer la fonction getReductionDuree avec un switch 
-  - [ ] Creer la fonctioin getRedctionTotale
+- [x] Dans ReservationService()
+  - [x] Creer la fonction getReductionDuree avec un switch 
+  - [x] Creer la fonction getRedctionTotale
+
+## R9 :Remise de fidélité : 5 % pour un client ayant au moins 2 séjours terminés, 8 % à partir de 5 séjours terminés. Elle ne s'applique pas si au moins une nuit du séjour est de haute saison. Un séjour terminé est une réservation CONFIRMEE dont le départ est à la date du jour ou avant. Le courriel identifie le client (majuscules et espaces autour ignorés).
+
+- [ ] Modifier date pour pouvoir check le jour chauds
+- [ ] Dan reservationService 
+  - [ ] getReductionFidelite(int $id):array
+- [ ] Model Reservation 
+  - [ ] Fonction getSejoursHautesSaison($id):array
