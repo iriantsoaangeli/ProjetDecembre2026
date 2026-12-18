@@ -1,2 +1,56 @@
 
 <!-- ICI ON RUN LE CODE DES CLASSES DE TEST  -->
+<?php
+
+/**
+ * Cas de test pour la superposition de deux réservations.
+ * Le départ est exclu (dernière nuit = depart - 1) : un départ le jour d'une arrivée ne chevauche pas.
+ * 'attendu' = true si les deux réservations se chevauchent.
+ */
+$testChevauchement = [
+    'meme dates' => [
+        'r1' => ['id' => 1, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-05'],
+        'r2' => ['id' => 2, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-05'],
+        'attendu' => true,
+    ],
+    'r2 commence pendant r1' => [
+        'r1' => ['id' => 1, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-05'],
+        'r2' => ['id' => 2, 'id_bungalow' => 1, 'arrivee' => '2026-03-04', 'depart' => '2026-03-07'],
+        'attendu' => true,
+    ],
+    'r2 finit pendant r1' => [
+        'r1' => ['id' => 1, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-05'],
+        'r2' => ['id' => 2, 'id_bungalow' => 1, 'arrivee' => '2026-02-28', 'depart' => '2026-03-03'],
+        'attendu' => true,
+    ],
+    'r2 contenue dans r1' => [
+        'r1' => ['id' => 1, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-10'],
+        'r2' => ['id' => 2, 'id_bungalow' => 1, 'arrivee' => '2026-03-04', 'depart' => '2026-03-06'],
+        'attendu' => true,
+    ],
+    'r2 contient r1' => [
+        'r1' => ['id' => 1, 'id_bungalow' => 1, 'arrivee' => '2026-03-04', 'depart' => '2026-03-06'],
+        'r2' => ['id' => 2, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-10'],
+        'attendu' => true,
+    ],
+    'r2 arrive le jour du depart de r1' => [
+        'r1' => ['id' => 1, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-05'],
+        'r2' => ['id' => 2, 'id_bungalow' => 1, 'arrivee' => '2026-03-05', 'depart' => '2026-03-08'],
+        'attendu' => false,
+    ],
+    'r2 part le jour d\'arrivee de r1' => [
+        'r1' => ['id' => 1, 'id_bungalow' => 1, 'arrivee' => '2026-03-05', 'depart' => '2026-03-08'],
+        'r2' => ['id' => 2, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-05'],
+        'attendu' => false,
+    ],
+    'dates eloignees' => [
+        'r1' => ['id' => 1, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-05'],
+        'r2' => ['id' => 2, 'id_bungalow' => 1, 'arrivee' => '2026-04-10', 'depart' => '2026-04-12'],
+        'attendu' => false,
+    ],
+    'memes dates mais autre bungalow' => [
+        'r1' => ['id' => 1, 'id_bungalow' => 1, 'arrivee' => '2026-03-02', 'depart' => '2026-03-05'],
+        'r2' => ['id' => 2, 'id_bungalow' => 3, 'arrivee' => '2026-03-02', 'depart' => '2026-03-05'],
+        'attendu' => false,
+    ],
+];
