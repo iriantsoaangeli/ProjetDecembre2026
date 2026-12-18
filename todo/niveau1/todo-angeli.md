@@ -25,3 +25,8 @@
   - [x] getReductionFidelite(string $email):array
 - [x] Model Reservation 
   - [x] Fonction getAllSejour(email)
+
+## R10 :  Les remises ne se cumulent pas : on applique la plus forte. En cas d'égalité de pourcentage, la remise de longue durée est retenue. Remise en ariary = sous_total × pourcentage / 100, arrondie à l'ariary le plus proche (0,5 vers le haut).
+
+- [ ] Modifier getReductionTotale pour prendre le plus gros 
+ATRETO MBOLA TSISY DUREE FA SUR SEJOUR DAHOLO
