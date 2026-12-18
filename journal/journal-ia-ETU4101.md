@@ -19,9 +19,9 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | ~12h00 | Claude Code, Claude Opus 5.5 | Sens de `createFromFormat('!Y-m-d')` et comment refuser le 30 février | Gardée | `isDateValide` réécrite avec `lire() !== null` | `2027-02-30` → refusée | `0ea1744` |
+| 2 | ~12h30 | Claude Code, Claude Opus 5.5 | Écrire `checkCapacite` (arrondi supérieur des enfants) | Modifiée | Écrite moi-même avec 3 paramètres (bungalow, adultes, enfants) | Jeux d'essai de l'énoncé : 3 cas sur 3 | `7864308` |
+| 3 | ~12h50 | Claude Code, Claude Opus 5.5 | Arrivée pas dans le passé | Modifiée | `new DateTimeImmutable('today')` au lieu de passer la date du jour en paramètre | Pas encore testée | `b30d67c` |
 
 ## Bilan personnel (trois à cinq lignes)
 

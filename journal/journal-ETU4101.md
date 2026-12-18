@@ -18,9 +18,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
+| 1 | 18/12 11h32 | 1 | Todo R1, R3, R4 | `19e7d0a` | — | |
+| 2 | 18/12 12h09 | 1 | Dates valides (R1) | `0ea1744` | 30/02 : refus | |
+| 3 | 18/12 12h31 | 1 | Modèle Bungalow | `7bad8de` | — | |
+| 4 | 18/12 12h35 | 1 | Capacité (R3) | `7864308` | Ylang 2/1 : refus ; Vanille 2/4 : ok ; 2/5 : refus | |
+| 5 | 18/12 12h57 | 1 | Arrivée pas dans le passé (R1) | `b30d67c` | À tester | |
+| 6 | 18/12 13h11 | 1 | Requêtes préparées | `bb54462` | Capacité Ylang = 2 | `:id` ignoré avant |
+| 7 | 18/12 13h12 | 1 | Durée et adulte (R4) | `f836efd` | 31 nuits : refus | |
 
 ## Relectures croisées
 
