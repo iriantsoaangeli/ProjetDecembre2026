@@ -11,5 +11,13 @@ class ReservationTest {
         $this->reservationModel = new \Bungalows\model\Reservation();
         $this->reservationService = new ReservationService($this->reservationModel);
     }
-    
+    /** Une ligne de `reservation` telle que la renvoie fetch() en FETCH_ASSOC (copie de la 1re ligne de seed.sql). */
+    function getDataSet():array{
+        return [
+            'id' => 1,
+            'id_bungalow' => 1,
+            'arrivee' => '2026-03-02',
+            'depart' => '2026-03-05'
+        ];
+    }
 }
