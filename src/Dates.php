@@ -95,4 +95,13 @@ final class Dates
         $noel = $moisJour >= '12-15' || $moisJour <= '01-05';
         return $ete || $noel;
     }
+    public static function isDateChaudeArray(string $debut , string $fin): bool
+    {
+        for ($date = $debut; $date < $fin; $date = self::ajouter($date, 1)) {
+            if (self::isDateChaude($date)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
