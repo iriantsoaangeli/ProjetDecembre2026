@@ -190,7 +190,7 @@ function testReductionFidelite($testData): array
     $tester = new ReservationTest();
     $lignes = [];
     foreach ($testData as $nom => $data) {
-        $obtenu = $tester->testReductionFidelite($data['reservation']['email']);
+        $obtenu = $tester->testReductionFidelite($data['reservation']);
         $lignes[] = [
             $obtenu == $data['fidelite_attendu'] ? 'OK' : 'ECHEC', $nom,
             $data['reservation']['email'],

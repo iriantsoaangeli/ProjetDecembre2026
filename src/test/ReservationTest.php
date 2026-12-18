@@ -34,4 +34,16 @@ class ReservationTest
     {
         return $this->reservationService->getReductionDuree($reservation);
     }
+
+    /** Taux de remise de fidélité (R9) du client, ex. 0.05 pour 5 %. Lit la base. */
+    public function testReductionFidelite(array $reservation): int|float
+    {
+        return $this->reservationService->getReductionFidelite($reservation);
+    }
+
+    /** Taux de remise retenu (R10) : la plus forte des deux. Lit la base. */
+    public function testTotalReduction(array $reservation): int|float
+    {
+        return $this->reservationService->getTotalReduction($reservation);
+    }
 }

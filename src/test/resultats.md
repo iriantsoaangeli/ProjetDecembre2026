@@ -1,6 +1,6 @@
 # Résultats des tests
 
-Lancés le 2026-12-18 12:18
+Lancés le 2026-12-18 12:24
 
 ## Chevauchement : 14/14 passés
 
@@ -40,31 +40,31 @@ Lancés le 2026-12-18 12:18
 | OK | r1 de 14 nuits : 15 % | 2026-03-01 → 2026-03-15 | 0.15 | 0.15 |
 | OK | r1 de 20 nuits chevauche r2 : 15 % | 2026-03-01 → 2026-03-21 | 0.15 | 0.15 |
 
-## Remise de fidélité (R9) : 6/9 passés
+## Remise de fidélité (R9) : 9/9 passés
 
 | Résultat | Cas | Client | Séjour | Attendu | Obtenu |
 |---|---|---|---|---|---|
 | OK | A : 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 0 | 0 |
 | OK | B : 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 0 | 0 |
-| ECHEC | C : 7 nuits, Faly (durée l'emporte) | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 0.08 | 0 |
-| ECHEC | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 0.08 | 0 |
+| OK | C : 7 nuits, Faly (durée l'emporte) | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 0.08 | 0.08 |
+| OK | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 0.08 | 0.08 |
 | OK | D2 : 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 0.05 | 0.05 |
 | OK | E : 5 nuits en juillet, Faly (haute saison) | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
-| ECHEC | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0.05 |
+| OK | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
 | OK | F : 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 0 | 0 |
 | OK | H : 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 0 | 0 |
 
-## Remise retenue (R10) : 7/9 passés
+## Remise retenue (R10) : 9/9 passés
 
 | Résultat | Cas | Client | Séjour | Attendu | Obtenu |
 |---|---|---|---|---|---|
 | OK | A : 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 0 | 0 |
 | OK | B : 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 0.1 | 0.1 |
 | OK | C : 7 nuits, Faly (durée l'emporte) | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 0.1 | 0.1 |
-| ECHEC | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 0.08 | 0 |
+| OK | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 0.08 | 0.08 |
 | OK | D2 : 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 0.05 | 0.05 |
 | OK | E : 5 nuits en juillet, Faly (haute saison) | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
-| ECHEC | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0.05 |
+| OK | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
 | OK | F : 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 0.15 | 0.15 |
 | OK | H : 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 0 | 0 |
 
