@@ -13,6 +13,17 @@ class Reservation
         return $db->query('SELECT * FROM reservation')->fetchAll();
     }
 
+    /** Toutes les réservations avec le nom du bungalow, pour la liste de la page. */
+    public function getAllAvecBungalow(?PDO $db = null): array
+    {
+        $db = $db ?? Base::ouvrir();
+        return $db->query(
+            'SELECT r.*, b.nom AS bungalow FROM reservation r
+             JOIN bungalow b ON b.id = r.id_bungalow
+             ORDER BY r.arrivee, r.id'
+        )->fetchAll();
+    }
+
     public function getById(int $id, ?PDO $db = null): ?array
     {
         $db = $db ?? Base::ouvrir();

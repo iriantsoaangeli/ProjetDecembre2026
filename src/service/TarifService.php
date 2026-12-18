@@ -153,44 +153,4 @@ class TarifService
         $acompte = (int) ceil($trentePourcent / 1000) * 1000;
         return min($acompte, $net);
     }
-
-    /**
-     * Devis affiché par la page : 'lignes' (libellé, valeur) et 'detail' (nuit, prix).
-     * Les montants sont des int (la page les affiche en Ar) ; les autres valeurs sont des chaînes.
-     * R10 : en cas d'égalité de pourcentage, la remise de longue durée est retenue.
-     */
-    public function devis(array $demande, string $aujourdhui, ?PDO $db = null): array
-    {
-        $base = $this->bungalowModel->getPrixByBaseById($demande['id_bungalow'], $db);
-        $detail = [];
-        foreach (Dates::nuits($demande['arrivee'], $demande['depart']) as $nuit) {
-            $detail[] = [$nuit, $this->prixNuit($base, $nuit, $db)];
-        }
-
-        $duree = (int) round($this->getReductionDuree($demande) * 100);
-        $fidelite = (int) round($this->getReductionFidelite($demande, $aujourdhui, $db) * 100);
-        if ($duree === 0 && $fidelite === 0) {
-            $typeRemise = 'Remise : aucune';
-        } elseif ($duree >= $fidelite) {
-            $typeRemise = "Remise : longue durée $duree %";
-        } else {
-            $typeRemise = "Remise : fidélité $fidelite %";
-        }
-
-        $net = $this->getNet($demande, $aujourdhui, $db);
-        $taxe = $this->getTaxe($demande);
-
-        return [
-            'lignes' => [
-                ['Nuits', (string) count($detail)],
-                ['Sous-total', $this->calculerPrixTotal($demande['id_bungalow'], $demande['arrivee'], $demande['depart'], $db)],
-                [$typeRemise, $this->getRemise($demande, $aujourdhui, $db)],
-                ['Net (hors taxe)', $net],
-                ['Taxe de séjour (payée sur place)', $taxe],
-                ['Total', $net + $taxe],
-                ['Acompte à verser en ligne', $this->getAcompte($demande, $aujourdhui, $db)],
-            ],
-            'detail' => $detail,
-        ];
-    }
 }
