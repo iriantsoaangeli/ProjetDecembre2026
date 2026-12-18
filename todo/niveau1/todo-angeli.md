@@ -5,7 +5,7 @@
 - [ ] Creer le modele Reservation
 - [ ] Creer l'exception ReservationException
 - [ ] Creer la classe ReservationService
-    - [ ] Faire une fonction checkSuperposition($reservation1 : reservation, $reservation2 : reservation):void throw new ReservationException
+    - [ ] Faire une fonction checkSuperposition($reservation1 : array, $reservation2 : array):void throw new ReservationException
 - [ ] Creer la classe ReservationTest()
   - [ ] Tester la fonction checkSuperposition avec un resultat attendu et dire si c'est faux ou non 
   
