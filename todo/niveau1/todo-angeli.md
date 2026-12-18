@@ -7,8 +7,13 @@
   - [x] Implementer la fonciton getById(int $id)
 - [x] Creer l'exception ReservationException
 - [x] Creer la classe ReservationService
-    - [ ] Implementer la fonction checkSuperposition($reservation1 : array, $reservation2 : array):void throw new ReservationException
-- [ ] Creer la classe ReservationTest() INDEPENDANT DE L'APP
-    - [ ] fonction testerSuperposition()  
-    - [ ] Demander des donnees test a claude dans un array  
-- [ ] Creer la classe ReservationTest
+    - [x] Implementer la fonction checkSuperposition($reservation1 : array, $reservation2 : array):void throw new ReservationException
+- [x] Creer la classe ReservationTest() INDEPENDANT DE L'APP
+    - [x] fonction testerSuperposition()  
+    - [x] Demander des donnees test a claude dans un array  
+- [x] Creer la classe ReservationTest
+
+## R8 : Remise de longue durée sur le total des nuits : 10 % à partir de 7 nuits, 15 % à partir de 14 nuits
+- [ ] Dans ReservationService()
+  - [ ] Creer la fonction getReductionDuree avec un switch 
+  - [ ] Creer la fonctioin getRedctionTotale
