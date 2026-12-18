@@ -17,3 +17,9 @@
 - [x] Dans ReservationService()
   - [x] Creer la fonction getReductionDuree avec un switch 
   - [x] Creer la fonction getRedctionTotale
+
+## R9 :Remise de fidélité : 5 % pour un client ayant au moins 2 séjours terminés, 8 % à partir de 5 séjours terminés. Elle ne s'applique pas si au moins une nuit du séjour est de haute saison. Un séjour terminé est une réservation CONFIRMEE dont le départ est à la date du jour ou avant. Le courriel identifie le client (majuscules et espaces autour ignorés).
+- [ ] Dan reservationService 
+  - [ ] getReductionFidelite(int $id):array
+- [ ] Model Reservation 
+  - [ ] Fonction getSejoursHautesSaison($id):array
