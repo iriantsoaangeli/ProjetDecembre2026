@@ -70,4 +70,18 @@ class ReservationService
         endswitch;
     }
 
+    public static function saisonPourcentage(string $nuit): int{
+        $md = substr($nuit, 5);
+        //haute 15/07 → 15/09, et 15/12 → 05/01 (passe d'une année à l'autre)
+        if (($md >= '07-15' && $md <= '09-15') || ($md >= '12-15' && $md <= '01-15')) {
+            return 150;
+        }
+        //moyenne 01/05 → 14/07, et 16/09 → 30/11
+        if (($md >= '05-01' && $md <= '07-14') || ($md >= '09-16' && $md <= '11-30')) {
+            return 120;
+        }
+        // tout le reste
+        return 100;
+    }
+
 }
