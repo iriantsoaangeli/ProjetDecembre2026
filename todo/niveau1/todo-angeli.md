@@ -11,5 +11,5 @@
 - [ ] Creer la classe ReservationTest() INDEPENDANT DE L'APP
     - [ ] fonction testerSuperposition()  
     - [ ] Demander des donnees test a claude dans un array  
-- [ ] Creer la classe BaseTest
+- [ ] Creer la classe ReservationTest
   - [ ] Fonction getAll(string $table) pour regarder l'apparence de l'array
