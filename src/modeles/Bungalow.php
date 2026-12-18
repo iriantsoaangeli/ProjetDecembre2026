@@ -11,16 +11,20 @@ class Bungalow {
         return $db->query('SELECT * FROM bungalow')->fetchAll();
     }
 
-    public function getById(int $id): array|null
+    public function getById(int $id): ?array
     {
         $db = Base::ouvrir();
-        return $db->query('SELECT * FROM bungalow WHERE id = :id', null ,$id)->fetch();
+        $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        return $stmt->fetch() ?: null;
     }
 
     public function getCapaciteById(int $id): int
     {
         $db = Base::ouvrir();
-        return (int) $db->query('SELECT capacite FROM bungalow WHERE id = :id', null ,$id)->fetchColumn();
+        $stmt = $db->prepare('SELECT capacite FROM bungalow WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        return (int) $stmt->fetchColumn();
     }
 }
 
