@@ -159,6 +159,23 @@ class ReservationService
         return $sousTotal - $this->getRemise($reservation);
     }
 
+    /**
+     * R12 : acompte payé en ligne = 30 % du net, arrondi au millier d'ariary supérieur, sans dépasser le net.
+     * Si l'arrivée est dans moins de 7 jours après $aujourdhui, le net entier est exigé.
+     * $aujourdhui (« AAAA-MM-JJ ») est un paramètre pour pouvoir simuler la date du jour.
+     */
+    public function getAcompte(array $reservation, string $aujourdhui): int
+    {
+        $net = $this->getNet($reservation);
+        if (Dates::ecartJours($aujourdhui, $reservation['arrivee']) < 7) {
+            return $net;
+        }
+        $trentePourcent = $net * 30 / 100;
+        // Arrondi au millier supérieur : 183 600 → 183,6 milliers → 184 milliers → 184 000.
+        $acompte = (int) ceil($trentePourcent / 1000) * 1000;
+        return min($acompte, $net);
+    }
+
     public function getSejourMinimal(string $arrivee, string $depart): int
     {
         $haute = false;
