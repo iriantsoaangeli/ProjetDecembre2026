@@ -17,6 +17,3 @@
 - [ ] Dans ReservationService()
   - [ ] Creer la fonction getReductionDuree avec un switch 
   - [ ] Creer la fonctioin getRedctionTotale
-- [ ] Faire une table reduction_duree
-  - [ ] Inserer reduction 7 a 14 et 14+
-- [ ] Creer la classe  reductionService 
