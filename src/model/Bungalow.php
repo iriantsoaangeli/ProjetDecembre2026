@@ -28,7 +28,7 @@ class Bungalow
         return (int) $stmt->fetchColumn();
     }
 
-    public function getPrixByBaseId(int $id): float
+    public function getPrixByBaseById(int $id): int
     {
         $db = Base::ouvrir();
         $stmt = $db->prepare('SELECT prix_base FROM bungalow WHERE id = :id');

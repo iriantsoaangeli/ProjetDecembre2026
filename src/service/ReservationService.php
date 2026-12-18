@@ -87,7 +87,7 @@ class ReservationService
     public static function saisonPourcentage(string $nuit): int{
         $md = substr($nuit, 5);
         //haute 15/07 → 15/09, et 15/12 → 05/01 (passe d'une année à l'autre)
-        if (($md >= '07-15' && $md <= '09-15') || ($md >= '12-15' && $md <= '01-15')) {
+        if (($md >= '07-15' && $md <= '09-15') || ($md >= '12-15' || $md <= '01-15')) {
             return 150;
         }
         //moyenne 01/05 → 14/07, et 16/09 → 30/11
@@ -108,7 +108,7 @@ class ReservationService
     public function weekEndPourcentage(string $nuit): int
     {
         $jour = (int) date('N', strtotime($nuit));
-        return $this->majorationModel->getPourcentage($jour);
+        return $this->majorationModel->getMajorationByJour($jour);
     }
 
     public function prixNuit(int $base, string $nuit): int
@@ -119,7 +119,7 @@ class ReservationService
 
     public function calculerPrixTotal(int $idBungalow, string $arrivee, string $depart): int
     {
-        $base = $this->bungalowModel->getPrixByBaseId($idBungalow);
+        $base = $this->bungalowModel->getPrixByBaseById($idBungalow);
         $prixTotal = 0;
         foreach(Dates::nuits($arrivee, $depart) as $nuit) {
             $prixTotal += $this->prixNuit($base, $nuit);
