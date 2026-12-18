@@ -14,6 +14,6 @@
 - [x] Creer la classe ReservationTest
 
 ## R8 : Remise de longue durée sur le total des nuits : 10 % à partir de 7 nuits, 15 % à partir de 14 nuits
-- [ ] Dans ReservationService()
-  - [ ] Creer la fonction getReductionDuree avec un switch 
-  - [ ] Creer la fonctioin getRedctionTotale
+- [x] Dans ReservationService()
+  - [x] Creer la fonction getReductionDuree avec un switch 
+  - [x] Creer la fonction getRedctionTotale
