@@ -82,7 +82,7 @@
 - [x] cree la classe de service AnnulationService pour les services d'annulation d'une reservation
 
 **NOTES.md**
-- [ ] table de décision : une ligne par palier, pour les deux saisons
+- [x] table de décision : une ligne par palier, pour les deux saisons
 
 ## Tests:
 - [x] tester les fonctions de format, heure, depart
