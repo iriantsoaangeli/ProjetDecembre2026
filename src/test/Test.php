@@ -1,6 +1,7 @@
-
 <!-- ICI ON RUN LE CODE DES CLASSES DE TEST  -->
 <?php
+
+use Bungalows\test\ReservationTest;
 
 /**
  * Cas de test pour la superposition de deux réservations.
@@ -54,3 +55,22 @@ $testChevauchement = [
         'attendu' => false,
     ],
 ];
+
+function testChevauvement($testData)
+{
+    $tester = new ReservationTest();
+    $val= [] ;
+    foreach ($testData as $col => $data) {
+        try {
+            $tester->testChevauchement($data['r1'], $data['r2']);
+            $val[$col] = false;
+        } catch (\Exception $e) {
+            $val[$col] = true;
+        }
+    }
+
+    foreach ($testData as $col => $data) {
+        $ok = $val[$col] === $data['attendu'] ? 'OK' : 'ECHEC';
+        echo $ok . ' | ' . $col . ' | attendu: ' . var_export($data['attendu'], true) . ' | obtenu: ' . var_export($val[$col], true) . "\n";
+    }
+}
