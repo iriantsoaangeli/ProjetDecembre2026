@@ -2,6 +2,7 @@
 
 namespace Bungalows\service;
 
+use Bungalows\exceptions\ReservationException;
 use Bungalows\model\Bungalow;
 use Bungalows\model\Reservation;
 class ReservationService
@@ -14,8 +15,21 @@ class ReservationService
         $this->reservationModel = $reservationModel;
         $this->bungalowModel = $bungalowModel;
     }
+    /**
+     * Lance une exception si r1 et r2 occupent le même bungalow pour au moins une nuit.
+     * Le départ est exclu : arriver le jour où l'autre part n'est pas un chevauchement.
+     * Les dates « AAAA-MM-JJ » se comparent correctement comme des chaînes.
+     */
     public function checkSuperposition(array $r1, array $r2): void
     {
+        if ($r1['id_bungalow'] !== $r2['id_bungalow']) {
+            return;
+        }
+        if ($r1['arrivee'] < $r2['depart'] && $r2['arrivee'] < $r1['depart']) {
+            throw new ReservationException(
+                "La réservation {$r1['id']} chevauche la réservation {$r2['id']} sur le bungalow {$r1['id_bungalow']}"
+            );
+        }
     }
 
     public function checkSuperpositionById(int $r1, int $r2): void
