@@ -29,12 +29,20 @@
 • **haute (150 %)** : du 15 juillet au 15 septembre, et du 15 décembre au 5 janvier ; 
 • **moyenne (120 %)** : du 1er mai au 14 juillet, et du 16 septembre au 30 novembre ; 
 • **basse (100 %)** : le reste (6 janvier au 30 avril, 1er au 14 décembre). Bornes incluses.
-- [ ] 
+- [ ] saisonPourcentage(string nuit): int
+  - [ ] on compare le mois et jour (m-d) de la nuit si -> 150/120/100
+  - [ ] gerer le cas d'une intervalle de date qui passe d'une annee a l'autre
 
+Ajouter la fonction du prix totale
+- [ ] getPrixTotale(): double
+  - [ ] retourne le prix totale apres avoir appliquer majoration et reducation
 
 ## R6: **Week-end** : les nuits du **vendredi** et du **samedi** sont majorées de 20 %. La majoration se **multiplie** avec la saison. Prix d'une nuit = `base × saison% × week-end% / 10 000`, arrondi à l'ariary le plus proche (0,5 vers le haut).
-- [ ]
-
+- [ ] isWeekEnd(): bool
+  - [ ] on verifie si ca tombe dans nuit vendredi et samedi
+- [ ] appliquerMajoration(): double
+- [ ] base * saison% * week-end% / 10 000 = prix une nuit
+- [ ] value du pourcentage en dure
 
 ## R7: **Séjour minimal** : **5 nuits** si au moins une nuit tombe entre le 24 décembre et le 1er janvier (inclus). Sinon **3 nuits** si au moins une nuit est de haute saison. Sinon 1 nuit. L'exigence la plus forte s'applique.
 - [ ]
