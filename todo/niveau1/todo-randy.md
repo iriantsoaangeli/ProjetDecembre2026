@@ -33,33 +33,35 @@
   - [x] on compare le mois et jour (m-d) de la nuit si -> 150/120/100
   - [x] gerer le cas d'une intervalle de date qui passe d'une annee a l'autre
 
-Ajouter la fonction du prix totale
-- [ ] getPrixTotale(): double
-  - [ ] retourne le prix totale apres avoir appliquer majoration et reducation
-
 ## R6: **Week-end** : les nuits du **vendredi** et du **samedi** sont majorées de 20 %. La majoration se **multiplie** avec la saison. Prix d'une nuit = `base × saison% × week-end% / 10 000`, arrondi à l'ariary le plus proche (0,5 vers le haut).
 **Base**
 - [x] table majoration_jour (jour 1-7, pourcentage) dans schema.sql
 - [x] données dans seed.sql : vendredi (5) et samedi (6) à 120, le reste à 100
 **Modeles**
-- [ ] MajorationJour::getPourcentage(int jour): int
+- [x] MajorationJour::getPourcentage(int jour): int
 **Service**
-- [ ] weekEndPourcentage(string nuit): int
-  - [ ] jour = date('N') de la nuit, puis lecture en base
-- [ ] arrondir(int numerateur, int diviseur): int
-  - [ ] arrondi à l'ariary le plus proche, 0,5 vers le haut : intdiv(n + diviseur/2, diviseur)
-- [ ] prixNuit(int base, string nuit): int
-  - [ ] arrondir(base × saison% × week-end%, 10 000)
-- [ ] sousTotal(int base, string arrivee, string depart): int
-  - [ ] somme des prixNuit sur Dates::nuits()
-**Tests**
-
-
+- [x] weekEndPourcentage(string nuit): int
+  - [x] jour = date('N') de la nuit, puis lecture en base
+- [x] prixNuit(int base, string nuit): int
+  - [x] arrondir(base × saison% × week-end%, 10 000)
+- [x] calculerPrixTotal(int base, string arrivee, string depart): int
+  - [x] somme des prixNuit sur Dates::nuits()
 
 ## R7: **Séjour minimal** : **5 nuits** si au moins une nuit tombe entre le 24 décembre et le 1er janvier (inclus). Sinon **3 nuits** si au moins une nuit est de haute saison. Sinon 1 nuit. L'exigence la plus forte s'applique.
+**Service**
+- [x] getSejourMinimal(string arrivee, string depart): int
+  - [x] parcourt Dates::nuits() de la demande (pas d'id de réservation)
+  - [x] une nuit entre le 24/12 et le 01/01 inclus ('m-d' >= '12-24' || <= '01-01') -> 5
+  - [x] sinon une nuit de haute saison (saisonPourcentage === 150) -> 3
+  - [x] sinon -> 1
+- [x] checkSejourMinimal(string arrivee, string depart): bool
+  - [x] nombre de nuits >= getSejourMinimal
+
+## R13: **Pénalité d'annulation**, en pourcentage du **net**, selon le nombre de jours entre la date d'annulation et l'arrivée (tableau ci-dessous). Pénalité arrondie à l'ariary le plus proche (0,5 vers le haut). `remboursement = max(0, versé − pénalité)`. `reste dû = max(0, pénalité − versé)`.
+- [ ] 
+
+## R14: **Haute saison** : si la **nuit d'arrivée** est de haute saison (coefficient 150), les seuils de jours sont **doublés** (tableau ci-dessous). Seule la nuit d'arrivée compte, pas le reste du séjour.
 - [ ]
-
-
 
 ## Tests:
 - [ ] tester les fonctions de format, heure, depart
@@ -67,3 +69,6 @@ Ajouter la fonction du prix totale
 - [ ] tester la fonction de sejour: test enfant seulement et sejour moins de 30 nuit
 - [x] Vanille : jeudi 04/02/2027 = 180 000 ; vendredi 05/02/2027 = 216 000 ; vendredi 16/07/2027 = 324 000
 - [x] Vanille 4 → 7 février 2027 : sous-total 612 000
+- [ ] 24 -> 27/12/2027 : refus (5 nuits minimum)
+- [ ] 14 -> 16/07/2027 : refus (3 nuits minimum, nuit du 15 en haute saison)
+- [ ] 20 -> 23/12/2027 : accepté (3 nuits, haute saison sans Noël)
