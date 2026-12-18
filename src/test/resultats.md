@@ -1,6 +1,6 @@
 # Résultats des tests
 
-Lancés le 2026-12-18 12:31
+Lancés le 2026-12-18 12:46
 
 ## Chevauchement : 14/14 passés
 
@@ -115,3 +115,51 @@ Lancés le 2026-12-18 12:31
 | OK | 1 nuit, 1 adulte | 2027-03-01 → 2027-03-02 | 1 | 0 | 2000 | 2000 |
 | OK | 8 nuits, 1 adulte (7 taxées) | 2027-03-01 → 2027-03-09 | 1 | 0 | 14000 | 14000 |
 | OK | 3 nuits, 1 adulte + 3 enfants | 2027-03-01 → 2027-03-04 | 1 | 3 | 6000 | 6000 |
+
+## Remise en ariary (R10) : 11/11 passés
+
+| Résultat | Cas | Client | Séjour | Date du jour | Attendu (Ar) | Obtenu (Ar) |
+|---|---|---|---|---|---|---|
+| OK | A : Vanille 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2026-12-18 | 0 | 0 |
+| OK | B : Vanille 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 133200 | 133200 |
+| OK | C : Vanille 7 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 133200 | 133200 |
+| OK | D : Vanille 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 74880 | 74880 |
+| OK | D2 : Vanille 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 46800 | 46800 |
+| OK | E : Vanille 5 nuits en juillet, Faly | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 2026-12-18 | 0 | 0 |
+| OK | F : Baobab 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 2026-12-18 | 555000 | 555000 |
+| OK | G : Baobab 10 nuits, arrivée dans 3 jours | inconnu@exemple.mg | 2027-03-01 → 2027-03-11 | 2027-02-26 | 260000 | 260000 |
+| OK | H : Vanille 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 2026-12-18 | 0 | 0 |
+| OK | A réservé 7 jours avant (30 %) | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2027-01-28 | 0 | 0 |
+| OK | A réservé 6 jours avant (net entier) | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2027-01-29 | 0 | 0 |
+
+## Net (sous-total − remise) : 11/11 passés
+
+| Résultat | Cas | Client | Séjour | Date du jour | Attendu (Ar) | Obtenu (Ar) |
+|---|---|---|---|---|---|---|
+| OK | A : Vanille 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2026-12-18 | 612000 | 612000 |
+| OK | B : Vanille 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 1198800 | 1198800 |
+| OK | C : Vanille 7 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 1198800 | 1198800 |
+| OK | D : Vanille 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 861120 | 861120 |
+| OK | D2 : Vanille 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 889200 | 889200 |
+| OK | E : Vanille 5 nuits en juillet, Faly | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 2026-12-18 | 1350000 | 1350000 |
+| OK | F : Baobab 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 2026-12-18 | 3145000 | 3145000 |
+| OK | G : Baobab 10 nuits, arrivée dans 3 jours | inconnu@exemple.mg | 2027-03-01 → 2027-03-11 | 2027-02-26 | 2340000 | 2340000 |
+| OK | H : Vanille 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 2026-12-18 | 1728000 | 1728000 |
+| OK | A réservé 7 jours avant (30 %) | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2027-01-28 | 612000 | 612000 |
+| OK | A réservé 6 jours avant (net entier) | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2027-01-29 | 612000 | 612000 |
+
+## Acompte (R12) : 11/11 passés
+
+| Résultat | Cas | Client | Séjour | Date du jour | Attendu (Ar) | Obtenu (Ar) |
+|---|---|---|---|---|---|---|
+| OK | A : Vanille 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2026-12-18 | 184000 | 184000 |
+| OK | B : Vanille 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 360000 | 360000 |
+| OK | C : Vanille 7 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 2026-12-18 | 360000 | 360000 |
+| OK | D : Vanille 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 259000 | 259000 |
+| OK | D2 : Vanille 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 2026-12-18 | 267000 | 267000 |
+| OK | E : Vanille 5 nuits en juillet, Faly | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 2026-12-18 | 405000 | 405000 |
+| OK | F : Baobab 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 2026-12-18 | 944000 | 944000 |
+| OK | G : Baobab 10 nuits, arrivée dans 3 jours | inconnu@exemple.mg | 2027-03-01 → 2027-03-11 | 2027-02-26 | 2340000 | 2340000 |
+| OK | H : Vanille 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 2026-12-18 | 519000 | 519000 |
+| OK | A réservé 7 jours avant (30 %) | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2027-01-28 | 184000 | 184000 |
+| OK | A réservé 6 jours avant (net entier) | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 2027-01-29 | 612000 | 612000 |

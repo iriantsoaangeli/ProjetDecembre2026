@@ -52,4 +52,22 @@ class ReservationTest
     {
         return $this->reservationService->getTaxe($reservation);
     }
+
+    /** Remise en ariary (R10). Lit la base. */
+    public function testRemise(array $reservation): int
+    {
+        return $this->reservationService->getRemise($reservation);
+    }
+
+    /** Net = sous-total − remise, hors taxe. Lit la base. */
+    public function testNet(array $reservation): int
+    {
+        return $this->reservationService->getNet($reservation);
+    }
+
+    /** Acompte payé en ligne (R12). Lit la base. */
+    public function testAcompte(array $reservation, string $aujourdhui): int
+    {
+        return $this->reservationService->getAcompte($reservation, $aujourdhui);
+    }
 }

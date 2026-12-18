@@ -335,6 +335,74 @@ function testTaxe($testData): array
     return ['titre' => 'Taxe de séjour (R11)', 'colonnes' => ['Résultat', 'Cas', 'Séjour', 'Adultes', 'Enfants', 'Attendu (Ar)', 'Obtenu (Ar)'], 'lignes' => $lignes];
 }
 
+/**
+ * Remise, net et acompte (R10, R12) : exemples A à H du devis de l'énoncé.
+ * Bungalows : 2 = Vanille, 3 = Baobab. Date du jour 2026-12-18, sauf G (2027-02-26).
+ * Les deux derniers cas testent la limite des 7 jours avant l'arrivée.
+ * Lit les prix, les majorations et les séjours terminés dans data/bungalows.sqlite.
+ */
+$testPrix = [
+    'A : Vanille 3 nuits, inconnu' => ['reservation' => ['id_bungalow' => 2, 'email' => 'inconnu@exemple.mg', 'arrivee' => '2027-02-04', 'depart' => '2027-02-07'], 'aujourdhui' => '2026-12-18', 'remise' => 0, 'net' => 612000, 'acompte' => 184000],
+    'B : Vanille 7 nuits, inconnu' => ['reservation' => ['id_bungalow' => 2, 'email' => 'inconnu@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-15'], 'aujourdhui' => '2026-12-18', 'remise' => 133200, 'net' => 1198800, 'acompte' => 360000],
+    'C : Vanille 7 nuits, Faly' => ['reservation' => ['id_bungalow' => 2, 'email' => 'faly@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-15'], 'aujourdhui' => '2026-12-18', 'remise' => 133200, 'net' => 1198800, 'acompte' => 360000],
+    'D : Vanille 5 nuits, Faly' => ['reservation' => ['id_bungalow' => 2, 'email' => 'faly@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-13'], 'aujourdhui' => '2026-12-18', 'remise' => 74880, 'net' => 861120, 'acompte' => 259000],
+    'D2 : Vanille 5 nuits, Rakoto' => ['reservation' => ['id_bungalow' => 2, 'email' => 'rakoto@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-13'], 'aujourdhui' => '2026-12-18', 'remise' => 46800, 'net' => 889200, 'acompte' => 267000],
+    'E : Vanille 5 nuits en juillet, Faly' => ['reservation' => ['id_bungalow' => 2, 'email' => 'faly@exemple.mg', 'arrivee' => '2027-07-13', 'depart' => '2027-07-18'], 'aujourdhui' => '2026-12-18', 'remise' => 0, 'net' => 1350000, 'acompte' => 405000],
+    'F : Baobab 14 nuits, inconnu' => ['reservation' => ['id_bungalow' => 3, 'email' => 'inconnu@exemple.mg', 'arrivee' => '2027-03-01', 'depart' => '2027-03-15'], 'aujourdhui' => '2026-12-18', 'remise' => 555000, 'net' => 3145000, 'acompte' => 944000],
+    'G : Baobab 10 nuits, arrivée dans 3 jours' => ['reservation' => ['id_bungalow' => 3, 'email' => 'inconnu@exemple.mg', 'arrivee' => '2027-03-01', 'depart' => '2027-03-11'], 'aujourdhui' => '2027-02-26', 'remise' => 260000, 'net' => 2340000, 'acompte' => 2340000],
+    'H : Vanille 6 nuits à Noël, inconnu' => ['reservation' => ['id_bungalow' => 2, 'email' => 'inconnu@exemple.mg', 'arrivee' => '2027-12-28', 'depart' => '2028-01-03'], 'aujourdhui' => '2026-12-18', 'remise' => 0, 'net' => 1728000, 'acompte' => 519000],
+    'A réservé 7 jours avant (30 %)' => ['reservation' => ['id_bungalow' => 2, 'email' => 'inconnu@exemple.mg', 'arrivee' => '2027-02-04', 'depart' => '2027-02-07'], 'aujourdhui' => '2027-01-28', 'remise' => 0, 'net' => 612000, 'acompte' => 184000],
+    'A réservé 6 jours avant (net entier)' => ['reservation' => ['id_bungalow' => 2, 'email' => 'inconnu@exemple.mg', 'arrivee' => '2027-02-04', 'depart' => '2027-02-07'], 'aujourdhui' => '2027-01-29', 'remise' => 0, 'net' => 612000, 'acompte' => 612000],
+];
+
+function testRemise($testData): array
+{
+    $tester = new ReservationTest();
+    $lignes = [];
+    foreach ($testData as $cas => $data) {
+        $r = $data['reservation'];
+        $obtenu = $tester->testRemise($r);
+        $lignes[] = [
+            $obtenu === $data['remise'] ? 'OK' : 'ECHEC', $cas, $r['email'],
+            $r['arrivee'] . ' → ' . $r['depart'], $data['aujourdhui'],
+            $data['remise'], $obtenu,
+        ];
+    }
+    return ['titre' => 'Remise en ariary (R10)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Date du jour', 'Attendu (Ar)', 'Obtenu (Ar)'], 'lignes' => $lignes];
+}
+
+function testNet($testData): array
+{
+    $tester = new ReservationTest();
+    $lignes = [];
+    foreach ($testData as $cas => $data) {
+        $r = $data['reservation'];
+        $obtenu = $tester->testNet($r);
+        $lignes[] = [
+            $obtenu === $data['net'] ? 'OK' : 'ECHEC', $cas, $r['email'],
+            $r['arrivee'] . ' → ' . $r['depart'], $data['aujourdhui'],
+            $data['net'], $obtenu,
+        ];
+    }
+    return ['titre' => 'Net (sous-total − remise)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Date du jour', 'Attendu (Ar)', 'Obtenu (Ar)'], 'lignes' => $lignes];
+}
+
+function testAcompte($testData): array
+{
+    $tester = new ReservationTest();
+    $lignes = [];
+    foreach ($testData as $cas => $data) {
+        $r = $data['reservation'];
+        $obtenu = $tester->testAcompte($r, $data['aujourdhui']);
+        $lignes[] = [
+            $obtenu === $data['acompte'] ? 'OK' : 'ECHEC', $cas, $r['email'],
+            $r['arrivee'] . ' → ' . $r['depart'], $data['aujourdhui'],
+            $data['acompte'], $obtenu,
+        ];
+    }
+    return ['titre' => 'Acompte (R12)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Date du jour', 'Attendu (Ar)', 'Obtenu (Ar)'], 'lignes' => $lignes];
+}
+
 rapporter([
     testChevauvement($testChevauchement),
     testReductionDuree($testChevauchement),
@@ -343,4 +411,7 @@ rapporter([
     testIsDateChaude($testDatesChaudes),
     testIsDateChaudeArray($testSejoursChauds),
     testTaxe($testTaxes),
+    testRemise($testPrix),
+    testNet($testPrix),
+    testAcompte($testPrix),
 ], __DIR__ . '/resultats.md');
