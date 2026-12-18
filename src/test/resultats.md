@@ -1,0 +1,69 @@
+# Résultats des tests
+
+Lancés le 2026-12-18 12:13
+
+## Chevauchement : 14/14 passés
+
+| Résultat | Cas | r1 | r2 | Attendu | Obtenu |
+|---|---|---|---|---|---|
+| OK | meme dates | 2026-03-02 → 2026-03-05 | 2026-03-02 → 2026-03-05 | true | true |
+| OK | r2 commence pendant r1 | 2026-03-02 → 2026-03-05 | 2026-03-04 → 2026-03-07 | true | true |
+| OK | r2 finit pendant r1 | 2026-03-02 → 2026-03-05 | 2026-02-28 → 2026-03-03 | true | true |
+| OK | r2 contenue dans r1 | 2026-03-02 → 2026-03-10 | 2026-03-04 → 2026-03-06 | true | true |
+| OK | r2 contient r1 | 2026-03-04 → 2026-03-06 | 2026-03-02 → 2026-03-10 | true | true |
+| OK | r2 arrive le jour du depart de r1 | 2026-03-02 → 2026-03-05 | 2026-03-05 → 2026-03-08 | false | false |
+| OK | r2 part le jour d'arrivee de r1 | 2026-03-05 → 2026-03-08 | 2026-03-02 → 2026-03-05 | false | false |
+| OK | dates eloignees | 2026-03-02 → 2026-03-05 | 2026-04-10 → 2026-04-12 | false | false |
+| OK | memes dates mais autre bungalow | 2026-03-02 → 2026-03-05 | 2026-03-02 → 2026-03-05 | false | false |
+| OK | r1 de 6 nuits : pas de remise | 2026-03-01 → 2026-03-07 | 2026-04-01 → 2026-04-03 | false | false |
+| OK | r1 de 7 nuits : 10 % | 2026-03-01 → 2026-03-08 | 2026-04-01 → 2026-04-03 | false | false |
+| OK | r1 de 13 nuits : 10 % | 2026-03-01 → 2026-03-14 | 2026-04-01 → 2026-04-03 | false | false |
+| OK | r1 de 14 nuits : 15 % | 2026-03-01 → 2026-03-15 | 2026-04-01 → 2026-04-03 | false | false |
+| OK | r1 de 20 nuits chevauche r2 : 15 % | 2026-03-01 → 2026-03-21 | 2026-03-10 → 2026-03-12 | true | true |
+
+## Remise de durée (R8) : 14/14 passés
+
+| Résultat | Cas | Séjour | Attendu | Obtenu |
+|---|---|---|---|---|
+| OK | meme dates | 2026-03-02 → 2026-03-05 | 0 | 0 |
+| OK | r2 commence pendant r1 | 2026-03-02 → 2026-03-05 | 0 | 0 |
+| OK | r2 finit pendant r1 | 2026-03-02 → 2026-03-05 | 0 | 0 |
+| OK | r2 contenue dans r1 | 2026-03-02 → 2026-03-10 | 0.1 | 0.1 |
+| OK | r2 contient r1 | 2026-03-04 → 2026-03-06 | 0 | 0 |
+| OK | r2 arrive le jour du depart de r1 | 2026-03-02 → 2026-03-05 | 0 | 0 |
+| OK | r2 part le jour d'arrivee de r1 | 2026-03-05 → 2026-03-08 | 0 | 0 |
+| OK | dates eloignees | 2026-03-02 → 2026-03-05 | 0 | 0 |
+| OK | memes dates mais autre bungalow | 2026-03-02 → 2026-03-05 | 0 | 0 |
+| OK | r1 de 6 nuits : pas de remise | 2026-03-01 → 2026-03-07 | 0 | 0 |
+| OK | r1 de 7 nuits : 10 % | 2026-03-01 → 2026-03-08 | 0.1 | 0.1 |
+| OK | r1 de 13 nuits : 10 % | 2026-03-01 → 2026-03-14 | 0.1 | 0.1 |
+| OK | r1 de 14 nuits : 15 % | 2026-03-01 → 2026-03-15 | 0.15 | 0.15 |
+| OK | r1 de 20 nuits chevauche r2 : 15 % | 2026-03-01 → 2026-03-21 | 0.15 | 0.15 |
+
+## Remise de fidélité (R9) : 6/9 passés
+
+| Résultat | Cas | Client | Séjour | Attendu | Obtenu |
+|---|---|---|---|---|---|
+| OK | A : 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 0 | 0 |
+| OK | B : 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 0 | 0 |
+| ECHEC | C : 7 nuits, Faly (durée l'emporte) | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 0.08 | 0 |
+| ECHEC | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 0.08 | 0 |
+| OK | D2 : 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 0.05 | 0.05 |
+| OK | E : 5 nuits en juillet, Faly (haute saison) | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
+| ECHEC | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0.05 |
+| OK | F : 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 0 | 0 |
+| OK | H : 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 0 | 0 |
+
+## Remise retenue (R10) : 7/9 passés
+
+| Résultat | Cas | Client | Séjour | Attendu | Obtenu |
+|---|---|---|---|---|---|
+| OK | A : 3 nuits, inconnu | inconnu@exemple.mg | 2027-02-04 → 2027-02-07 | 0 | 0 |
+| OK | B : 7 nuits, inconnu | inconnu@exemple.mg | 2027-02-08 → 2027-02-15 | 0.1 | 0.1 |
+| OK | C : 7 nuits, Faly (durée l'emporte) | faly@exemple.mg | 2027-02-08 → 2027-02-15 | 0.1 | 0.1 |
+| ECHEC | D : 5 nuits, Faly | faly@exemple.mg | 2027-02-08 → 2027-02-13 | 0.08 | 0 |
+| OK | D2 : 5 nuits, Rakoto | rakoto@exemple.mg | 2027-02-08 → 2027-02-13 | 0.05 | 0.05 |
+| OK | E : 5 nuits en juillet, Faly (haute saison) | faly@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0 |
+| ECHEC | D2 en juillet : Rakoto (haute saison) | rakoto@exemple.mg | 2027-07-13 → 2027-07-18 | 0 | 0.05 |
+| OK | F : 14 nuits, inconnu | inconnu@exemple.mg | 2027-03-01 → 2027-03-15 | 0.15 | 0.15 |
+| OK | H : 6 nuits à Noël, inconnu | inconnu@exemple.mg | 2027-12-28 → 2028-01-03 | 0 | 0 |

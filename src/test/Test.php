@@ -98,36 +98,156 @@ $testChevauchement = [
     ],
 ];
 
-function testChevauvement($testData)
+/**
+ * Cas de test pour les remises, repris des exemples du devis de l'énoncé (A à H).
+ * Les séjours terminés sont lus dans data/bungalows.sqlite, à la date réelle du jour.
+ * Taux attendus : 0, 0.05, 0.08, 0.10 ou 0.15.
+ */
+$testReductions = [
+    'A : 3 nuits, inconnu' => [
+        'reservation' => ['email' => 'inconnu@exemple.mg', 'arrivee' => '2027-02-04', 'depart' => '2027-02-07'],
+        'duree_attendu' => 0, 'fidelite_attendu' => 0, 'total_attendu' => 0,
+    ],
+    'B : 7 nuits, inconnu' => [
+        'reservation' => ['email' => 'inconnu@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-15'],
+        'duree_attendu' => 0.10, 'fidelite_attendu' => 0, 'total_attendu' => 0.10,
+    ],
+    'C : 7 nuits, Faly (durée l\'emporte)' => [
+        'reservation' => ['email' => 'faly@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-15'],
+        'duree_attendu' => 0.10, 'fidelite_attendu' => 0.08, 'total_attendu' => 0.10,
+    ],
+    'D : 5 nuits, Faly' => [
+        'reservation' => ['email' => 'faly@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-13'],
+        'duree_attendu' => 0, 'fidelite_attendu' => 0.08, 'total_attendu' => 0.08,
+    ],
+    'D2 : 5 nuits, Rakoto' => [
+        'reservation' => ['email' => 'rakoto@exemple.mg', 'arrivee' => '2027-02-08', 'depart' => '2027-02-13'],
+        'duree_attendu' => 0, 'fidelite_attendu' => 0.05, 'total_attendu' => 0.05,
+    ],
+    'E : 5 nuits en juillet, Faly (haute saison)' => [
+        'reservation' => ['email' => 'faly@exemple.mg', 'arrivee' => '2027-07-13', 'depart' => '2027-07-18'],
+        'duree_attendu' => 0, 'fidelite_attendu' => 0, 'total_attendu' => 0,
+    ],
+    'D2 en juillet : Rakoto (haute saison)' => [
+        'reservation' => ['email' => 'rakoto@exemple.mg', 'arrivee' => '2027-07-13', 'depart' => '2027-07-18'],
+        'duree_attendu' => 0, 'fidelite_attendu' => 0, 'total_attendu' => 0,
+    ],
+    'F : 14 nuits, inconnu' => [
+        'reservation' => ['email' => 'inconnu@exemple.mg', 'arrivee' => '2027-03-01', 'depart' => '2027-03-15'],
+        'duree_attendu' => 0.15, 'fidelite_attendu' => 0, 'total_attendu' => 0.15,
+    ],
+    'H : 6 nuits à Noël, inconnu' => [
+        'reservation' => ['email' => 'inconnu@exemple.mg', 'arrivee' => '2027-12-28', 'depart' => '2028-01-03'],
+        'duree_attendu' => 0, 'fidelite_attendu' => 0, 'total_attendu' => 0,
+    ],
+];
+
+/*
+ * Chaque test renvoie ['titre' => ..., 'colonnes' => [...], 'lignes' => [[...], ...]].
+ * La première case de chaque ligne vaut 'OK' ou 'ECHEC'.
+ * Les taux sont comparés avec == et non === : 0 (int) et 0.0 (float) doivent être égaux.
+ */
+
+function testChevauvement($testData): array
 {
     $tester = new ReservationTest();
-    echo "resultat,r1_arrivee,r1_depart,r2_arrivee,r2_depart,chevauchable\n";
-    foreach ($testData as $data) {
+    $lignes = [];
+    foreach ($testData as $nom => $data) {
         try {
             $tester->testChevauchement($data['r1'], $data['r2']);
-            $chevauchable = false;
+            $obtenu = false;
         } catch (\Exception $e) {
-            $chevauchable = true;
+            $obtenu = true;
         }
-        $ok = $chevauchable === $data['chevauchable'] ? 'OK' : 'ECHEC';
-        echo $ok . ',' . $data['r1']['arrivee'] . ',' . $data['r1']['depart'] . ','
-            . $data['r2']['arrivee'] . ',' . $data['r2']['depart'] . ','
-            . var_export($chevauchable, true) . "\n";
+        $lignes[] = [
+            $obtenu === $data['chevauchable'] ? 'OK' : 'ECHEC', $nom,
+            $data['r1']['arrivee'] . ' → ' . $data['r1']['depart'],
+            $data['r2']['arrivee'] . ' → ' . $data['r2']['depart'],
+            var_export($data['chevauchable'], true), var_export($obtenu, true),
+        ];
     }
+    return ['titre' => 'Chevauchement', 'colonnes' => ['Résultat', 'Cas', 'r1', 'r2', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
 }
 
-function testReductionDuree($testData)
+function testReductionDuree($testData): array
 {
     $tester = new ReservationTest();
-    echo "resultat,arrivee,depart,reduction\n";
-    foreach ($testData as $data) {
-        $reduction = $tester->testReductionDuree($data['r1']);
-        // == et non === : 0 (int) et 0.0 (float) doivent être égaux.
-        $ok = $reduction == $data['reduction_duree_attendu'] ? 'OK' : 'ECHEC';
-        echo $ok . ',' . $data['r1']['arrivee'] . ',' . $data['r1']['depart'] . ',' . $reduction . "\n";
+    $lignes = [];
+    foreach ($testData as $nom => $data) {
+        $obtenu = $tester->testReductionDuree($data['r1']);
+        $lignes[] = [
+            $obtenu == $data['reduction_duree_attendu'] ? 'OK' : 'ECHEC', $nom,
+            $data['r1']['arrivee'] . ' → ' . $data['r1']['depart'],
+            $data['reduction_duree_attendu'], $obtenu,
+        ];
     }
+    return ['titre' => 'Remise de durée (R8)', 'colonnes' => ['Résultat', 'Cas', 'Séjour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
 }
 
-testChevauvement($testChevauchement);
-echo "\n";
-testReductionDuree($testChevauchement);
+function testReductionFidelite($testData): array
+{
+    $tester = new ReservationTest();
+    $lignes = [];
+    foreach ($testData as $nom => $data) {
+        $obtenu = $tester->testReductionFidelite($data['reservation']['email']);
+        $lignes[] = [
+            $obtenu == $data['fidelite_attendu'] ? 'OK' : 'ECHEC', $nom,
+            $data['reservation']['email'],
+            $data['reservation']['arrivee'] . ' → ' . $data['reservation']['depart'],
+            $data['fidelite_attendu'], $obtenu,
+        ];
+    }
+    return ['titre' => 'Remise de fidélité (R9)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
+}
+
+function testTotalReduction($testData): array
+{
+    $tester = new ReservationTest();
+    $lignes = [];
+    foreach ($testData as $nom => $data) {
+        $obtenu = $tester->testTotalReduction($data['reservation']);
+        $lignes[] = [
+            $obtenu == $data['total_attendu'] ? 'OK' : 'ECHEC', $nom,
+            $data['reservation']['email'],
+            $data['reservation']['arrivee'] . ' → ' . $data['reservation']['depart'],
+            $data['total_attendu'], $obtenu,
+        ];
+    }
+    return ['titre' => 'Remise retenue (R10)', 'colonnes' => ['Résultat', 'Cas', 'Client', 'Séjour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
+}
+
+/**
+ * Écrit tous les résultats en tableaux Markdown dans $fichier.
+ * Dans le terminal, n'affiche que les tests qui ont des échecs : « x/z passés » et les lignes en échec.
+ */
+function rapporter(array $resultats, string $fichier): void
+{
+    $md = "# Résultats des tests\n\nLancés le " . date('Y-m-d H:i') . "\n";
+    foreach ($resultats as $test) {
+        $total = count($test['lignes']);
+        $echecs = array_filter($test['lignes'], fn($ligne) => $ligne[0] !== 'OK');
+        $passes = $total - count($echecs);
+
+        $md .= "\n## {$test['titre']} : $passes/$total passés\n\n";
+        $md .= '| ' . implode(' | ', $test['colonnes']) . " |\n";
+        $md .= '|' . str_repeat('---|', count($test['colonnes'])) . "\n";
+        foreach ($test['lignes'] as $ligne) {
+            $md .= '| ' . implode(' | ', $ligne) . " |\n";
+        }
+
+        if ($echecs) {
+            echo "{$test['titre']} : $passes/$total passés\n";
+            foreach ($echecs as $ligne) {
+                echo '  ' . implode(', ', $ligne) . "\n";
+            }
+        }
+    }
+    file_put_contents($fichier, $md);
+}
+
+rapporter([
+    testChevauvement($testChevauchement),
+    testReductionDuree($testChevauchement),
+    testReductionFidelite($testReductions),
+    testTotalReduction($testReductions),
+], __DIR__ . '/resultats.md');
