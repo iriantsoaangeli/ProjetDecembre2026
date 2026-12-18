@@ -44,4 +44,33 @@ final class Dates
         }
         return $liste;
     }
+
+    /**
+     * Verifie si les deux dates sont le même jour.
+     */
+    public static function isMemeJour(string $date1, string $date2): bool
+    {
+        $t1 = strtotime($date1);
+        $t2 = strtotime($date2);
+        if ($t1 === false || $t2 === false) {
+            return false;
+        }
+        return date('Y-m-d', $t1) === date('Y-m-d', $t2);
+    }
+
+    /**
+     * Verifie si la date est valide (ex. 2027-02-30 n'est pas valide).
+     */
+    public static function isDateValide(string $date): bool
+    {
+        return self::lire($date) !== null;
+    }
+
+    /**
+     * Verifie si la date de départ est avant la date d'arrivée.
+     */
+    public static function isDepartAvantArrivee(string $arrivee, string $depart): bool
+    {
+        return self::lire($depart) < self::lire($arrivee);
+    }
 }
