@@ -82,10 +82,17 @@ final class Dates
         return self::lire($depart) < self::lire($arrivee);
     }
 
-    public static function isDateChaude():array{
-        $rep = [] ;
-        $rep[] = 'basse';
-        $rep[] = '1';
-        return $rep;
+    /**
+     * Verifie si la nuit est en haute saison (R5, bornes incluses) :
+     * du 15 juillet au 15 septembre, et du 15 décembre au 5 janvier.
+     * On compare « MM-JJ » comme des chaînes, l'année ne compte pas.
+     */
+    public static function isDateChaude(string $date): bool
+    {
+        $moisJour = substr($date, 5);
+        $ete = $moisJour >= '07-15' && $moisJour <= '09-15';
+        // Cette période passe d'une année à l'autre : c'est un « ou », pas un « et ».
+        $noel = $moisJour >= '12-15' || $moisJour <= '01-05';
+        return $ete || $noel;
     }
 }
