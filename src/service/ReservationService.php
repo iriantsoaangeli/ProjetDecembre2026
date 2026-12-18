@@ -60,14 +60,11 @@ class ReservationService
 
     public function getReductionDuree(array $reservation){
         $intervalles = Dates::ecartJours($reservation['arrivee'], $reservation['depart']);
-        switch($intervalles):
-            case $intervalles >= 7 && $intervalles < 14:
+            if( $intervalles >= 7 && $intervalles < 14)
                 return 0.10;
-            case  $intervalles >= 14:
+            if(  $intervalles >= 14)
                 return 0.15;
-            default:
                 return 0;
-        endswitch;
     }
 
     public static function saisonPourcentage(string $nuit): int{
