@@ -38,5 +38,5 @@ ATRETO MBOLA TSISY DUREE FA SUR SEJOUR DAHOLO
 - [x] Modifier le jeu de donnees
 
 ## R11 : Taxe de séjour : 2 000 Ar par adulte et par nuit, comptée sur les 7 premières nuits seulement. Les enfants sont exonérés. La taxe n'est jamais remisée et se paie sur place.
-- [ ] getTaxe($reservation) dans ReservationService
-- [ ] Tests
+- [x] getTaxe($reservation) dans ReservationService
+- [x] Tests
