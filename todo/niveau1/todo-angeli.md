@@ -12,4 +12,3 @@
     - [ ] fonction testerSuperposition()  
     - [ ] Demander des donnees test a claude dans un array  
 - [ ] Creer la classe ReservationTest
-  - [ ] Fonction getAll(string $table) pour regarder l'apparence de l'array

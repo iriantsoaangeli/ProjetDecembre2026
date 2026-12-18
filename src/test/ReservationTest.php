@@ -11,7 +11,7 @@ class ReservationTest
     public function __construct()
     {
         $this->reservationModel = new \Bungalows\model\Reservation();
-        $this->reservationService = new ReservationService($this->reservationModel);
+        $this->reservationService = new ReservationService($this->reservationModel, new \Bungalows\model\Bungalow());
     }
     /** Une ligne de `reservation` telle que la renvoie fetch() en FETCH_ASSOC (copie de la 1re ligne de seed.sql). */
     function getDataSet(): array
