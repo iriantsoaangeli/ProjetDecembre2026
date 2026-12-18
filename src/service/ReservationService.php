@@ -63,7 +63,7 @@ class ReservationService
         switch($intervalles):
             case $intervalles >= 7 && $intervalles < 14:
                 return 0.10;
-            case $ $intervalles >= 14:
+            case  $intervalles >= 14:
                 return 0.15;
             default:
                 return 0;
