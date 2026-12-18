@@ -26,7 +26,7 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
+2. Une chose comprise grâce à elle : Pour utiliser les classes du frammework,  on peut utiliser l'autoload plutot que les imports par chemin ,l'autoload resoud le namespace 
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
 
 ## Déclaration
