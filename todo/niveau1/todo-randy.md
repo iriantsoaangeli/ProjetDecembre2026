@@ -29,20 +29,32 @@
 • **haute (150 %)** : du 15 juillet au 15 septembre, et du 15 décembre au 5 janvier ; 
 • **moyenne (120 %)** : du 1er mai au 14 juillet, et du 16 septembre au 30 novembre ; 
 • **basse (100 %)** : le reste (6 janvier au 30 avril, 1er au 14 décembre). Bornes incluses.
-- [ ] saisonPourcentage(string nuit): int
-  - [ ] on compare le mois et jour (m-d) de la nuit si -> 150/120/100
-  - [ ] gerer le cas d'une intervalle de date qui passe d'une annee a l'autre
+- [x] saisonPourcentage(string nuit): int
+  - [x] on compare le mois et jour (m-d) de la nuit si -> 150/120/100
+  - [x] gerer le cas d'une intervalle de date qui passe d'une annee a l'autre
 
 Ajouter la fonction du prix totale
 - [ ] getPrixTotale(): double
   - [ ] retourne le prix totale apres avoir appliquer majoration et reducation
 
 ## R6: **Week-end** : les nuits du **vendredi** et du **samedi** sont majorées de 20 %. La majoration se **multiplie** avec la saison. Prix d'une nuit = `base × saison% × week-end% / 10 000`, arrondi à l'ariary le plus proche (0,5 vers le haut).
-- [ ] isWeekEnd(): bool
-  - [ ] on verifie si ca tombe dans nuit vendredi et samedi
-- [ ] appliquerMajoration(): double
-- [ ] base * saison% * week-end% / 10 000 = prix une nuit
-- [ ] value du pourcentage en dure
+**Base**
+- [x] table majoration_jour (jour 1-7, pourcentage) dans schema.sql
+- [x] données dans seed.sql : vendredi (5) et samedi (6) à 120, le reste à 100
+**Modeles**
+- [ ] MajorationJour::getPourcentage(int jour): int
+**Service**
+- [ ] weekEndPourcentage(string nuit): int
+  - [ ] jour = date('N') de la nuit, puis lecture en base
+- [ ] arrondir(int numerateur, int diviseur): int
+  - [ ] arrondi à l'ariary le plus proche, 0,5 vers le haut : intdiv(n + diviseur/2, diviseur)
+- [ ] prixNuit(int base, string nuit): int
+  - [ ] arrondir(base × saison% × week-end%, 10 000)
+- [ ] sousTotal(int base, string arrivee, string depart): int
+  - [ ] somme des prixNuit sur Dates::nuits()
+**Tests**
+
+
 
 ## R7: **Séjour minimal** : **5 nuits** si au moins une nuit tombe entre le 24 décembre et le 1er janvier (inclus). Sinon **3 nuits** si au moins une nuit est de haute saison. Sinon 1 nuit. L'exigence la plus forte s'applique.
 - [ ]
@@ -53,3 +65,5 @@ Ajouter la fonction du prix totale
 - [ ] tester les fonctions de format, heure, depart
 - [ ] tester les fonctions de capacite
 - [ ] tester la fonction de sejour: test enfant seulement et sejour moins de 30 nuit
+- [x] Vanille : jeudi 04/02/2027 = 180 000 ; vendredi 05/02/2027 = 216 000 ; vendredi 16/07/2027 = 324 000
+- [x] Vanille 4 → 7 février 2027 : sous-total 612 000
