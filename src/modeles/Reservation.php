@@ -1,6 +1,6 @@
 <?php
 
-namespace Bungalows;
+namespace Bungalows\model;
 
 class Reservation
 {
