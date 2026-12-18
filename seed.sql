@@ -3,6 +3,12 @@ INSERT INTO bungalow (id, nom, capacite, prix_base) VALUES
  (2, 'Vanille', 4, 180000),
  (3, 'Baobab',  6, 250000);
 
+INSERT INTO majoration_jour (jour, pourcentage) VALUES
+ (1, 100), (2, 100), (3, 100), (4, 100),
+ (5, 120),  -- vendredi
+ (6, 120),  -- samedi
+ (7, 100);
+
 INSERT INTO fermeture (id_bungalow, debut, fin, motif) VALUES
  (2, '2027-03-01', '2027-03-08', 'Réfection de la toiture');
 

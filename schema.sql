@@ -18,6 +18,12 @@ CREATE TABLE fermeture (
     CHECK (fin > debut)
 );
 
+-- Majoration selon le jour de la nuit (1 = lundi … 7 = dimanche, comme date('N')).
+CREATE TABLE majoration_jour (
+    jour        INTEGER PRIMARY KEY CHECK (jour BETWEEN 1 AND 7),
+    pourcentage INTEGER NOT NULL CHECK (pourcentage > 0)
+);
+
 CREATE TABLE reservation (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     id_bungalow   INTEGER NOT NULL REFERENCES bungalow(id),
