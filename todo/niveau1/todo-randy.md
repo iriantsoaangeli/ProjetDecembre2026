@@ -9,9 +9,15 @@
   - [x] pour voir si la date de depart est bien avant l'arriver
 
 ## R3: Capacité : adultes + enfants/2 (arrondi à l'entier supérieur) ne dépasse pas la capacité du bungalow. Deux enfants (moins de 12 ans) occupent une place.
-- [ ] getCapacite(int nbr): int
-  - [ ] arrondissement 0.5 haut
-  - [ ] 2 enfants (- de 12 ans) 1 place
+**Modeles**
+- [x] getAll(): array|null
+- [x] getById(): array|null
+- [x] getCapaciteById(): int
+  - [x] rend la capacite du bungalow
+**Service**
+- [x] checkCapacite(int idBungalow, int adultes, int enfants): int
+  - [x] arrondissement 0.5 haut
+  - [x] 2 enfants -> 1 place
 
 ## R4: Un séjour dure 30 nuits au plus. Il faut au moins un adulte.
 - [ ] prendreSejour(): reservation
