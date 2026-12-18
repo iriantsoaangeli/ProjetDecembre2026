@@ -15,16 +15,31 @@
 - [x] getCapaciteById(): int
   - [x] rend la capacite du bungalow
 **Service**
-- [x] checkCapacite(int idBungalow, int adultes, int enfants): int
+- [x] checkCapacite(int idBungalow, int adultes, int enfants): bool
   - [x] arrondissement 0.5 haut
   - [x] 2 enfants -> 1 place
 
 ## R4: Un séjour dure 30 nuits au plus. Il faut au moins un adulte.
-- [ ] prendreSejour(): reservation
-- [ ] hasAdulte(): bool
-- [ ] compterNuit(): int
+- [x] hasAdulte(): bool
+  - [x] verifie au moins 1 adulte dans la reservation
+- [x] checkDureeSejour(): bool
+  - [x] calcule intervalle sur date depart et arriver
 
 ## Tests:
 - [ ] tester les fonctions de format, heure, depart
 - [ ] tester les fonctions de capacite
 - [ ] tester la fonction de sejour: test enfant seulement et sejour moins de 30 nuit
+
+## R5: **Saison**, selon la date de chaque nuit : 
+• **haute (150 %)** : du 15 juillet au 15 septembre, et du 15 décembre au 5 janvier ; 
+• **moyenne (120 %)** : du 1er mai au 14 juillet, et du 16 septembre au 30 novembre ; 
+• **basse (100 %)** : le reste (6 janvier au 30 avril, 1er au 14 décembre). Bornes incluses.
+- [ ]
+
+
+## R6: **Week-end** : les nuits du **vendredi** et du **samedi** sont majorées de 20 %. La majoration se **multiplie** avec la saison. Prix d'une nuit = `base × saison% × week-end% / 10 000`, arrondi à l'ariary le plus proche (0,5 vers le haut).
+- [ ]
+
+
+## R7: **Séjour minimal** : **5 nuits** si au moins une nuit tombe entre le 24 décembre et le 1er janvier (inclus). Sinon **3 nuits** si au moins une nuit est de haute saison. Sinon 1 nuit. L'exigence la plus forte s'applique.
+- [ ]
