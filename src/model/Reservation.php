@@ -3,18 +3,19 @@
 namespace Bungalows\model;
 
 use Bungalows\Base;
+use PDO;
 
 class Reservation
 {
-    public function getAll(): array|null
+    public function getAll(?PDO $db = null): array|null
     {
-        $db = Base::ouvrir();
+        $db = $db ?? Base::ouvrir();
         return $db->query('SELECT * FROM reservation')->fetchAll();
     }
 
-    public function getById(int $id): ?array
+    public function getById(int $id, ?PDO $db = null): ?array
     {
-        $db = Base::ouvrir();
+        $db = $db ?? Base::ouvrir();
         $stmt = $db->prepare('SELECT * FROM reservation WHERE id = :id');
         $stmt->execute([':id' => $id]);
         return $stmt->fetch() ?: null;
@@ -25,9 +26,9 @@ class Reservation
      * à la date du jour ou avant. Le courriel est comparé sans majuscules ni espaces autour.
      * La date du jour est un paramètre (« AAAA-MM-JJ ») pour pouvoir la simuler.
      */
-    public function getSejourByEmail(string $email, string $aujourdhui): array
+    public function getSejourByEmail(string $email, string $aujourdhui, ?PDO $db = null): array
     {
-        $db = Base::ouvrir();
+        $db = $db ?? Base::ouvrir();
         $stmt = $db->prepare(
             "SELECT * FROM reservation
              WHERE LOWER(TRIM(email)) = LOWER(TRIM(:email))

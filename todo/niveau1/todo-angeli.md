@@ -43,4 +43,10 @@ ATRETO MBOLA TSISY DUREE FA SUR SEJOUR DAHOLO
 
 ## R12 : Acompte (payé en ligne) : 30 % du net (total des nuits après remise, hors taxe), arrondi au millier d'ariary supérieur, sans dépasser le net. Si l'arrivée est dans moins de 7 jours (à la date du jour), le net entier est exigé.
 
-- [ ] Fonction getAcompte($reservation)
+- [x] Fonction getAcompte($reservation)
+
+
+## R15 : Transactionner les reservation
+
+- [ ] Creer une fonction reserver dans le model Reservation
+- [ ] Modifier les fonctions qui utilisent un acces base pour prendre un $db ou pas 
