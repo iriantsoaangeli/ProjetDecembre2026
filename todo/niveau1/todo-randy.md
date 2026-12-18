@@ -3,6 +3,7 @@
 ## R1: Les deux dates sont de vraies dates au format AAAA-MM-JJ (le 30 février n'existe pas). L'arrivée n'est pas dans le passé (arriver le jour même est permis). Le départ est strictement après l'arrivée.
 **Dates**
 - [x] isDateValide(String date): bool
+- [x] isPasDansLePasse(string date): bool
 - [x] isMemeJour(string date1,string date2): book
   - [x] pour voir si l'heure est ok et une arrive au meme jour permis
 - [x] isDepartAvantArriver(string date1, string dadte2): bool
@@ -58,10 +59,26 @@
   - [x] nombre de nuits >= getSejourMinimal
 
 ## R13: **Pénalité d'annulation**, en pourcentage du **net**, selon le nombre de jours entre la date d'annulation et l'arrivée (tableau ci-dessous). Pénalité arrondie à l'ariary le plus proche (0,5 vers le haut). `remboursement = max(0, versé − pénalité)`. `reste dû = max(0, pénalité − versé)`.
-- [ ] 
+**Service**
+- [ ] pourcentagePenalite(int jours, bool hauteSaison): int
+  - [ ] seuils 14 / 7 / 2 -> 0 / 30 / 70 / 100 (seuils doublés si hauteSaison, voir R14)
+  - [ ] jours négatifs (arrivée dépassée) -> 100
+- [ ] calculerAnnulation(array reservation, string dateAnnulation): array
+  - [ ] jours = Dates::ecartJours(dateAnnulation, arrivee)  (jusqu'à l'ARRIVÉE, pas la fin)
+  - [ ] penalite = intdiv(net × pct + 50, 100)  (arrondi 0,5 vers le haut)
+  - [ ] remboursement = max(0, verse − penalite)
+  - [ ] resteDu = max(0, penalite − verse)
+- [ ] refus : réservation inconnue / déjà ANNULEE / dateAnnulation >= depart
+**Modele**
+- [ ] Reservation::annuler(id, penalite, remboursement, date)
+  - [ ] UPDATE statut = 'ANNULEE', penalite, remboursement, annulee_le (suppression logique)
 
 ## R14: **Haute saison** : si la **nuit d'arrivée** est de haute saison (coefficient 150), les seuils de jours sont **doublés** (tableau ci-dessous). Seule la nuit d'arrivée compte, pas le reste du séjour.
-- [ ]
+- [ ] hauteSaison = Dates::isDateChaude(arrivee)  (déjà dans Dates, nuit d'arrivée seulement)
+- [ ] seuils doublés : 14 -> 28, 7 -> 14, 2 -> 4
+
+**NOTES.md**
+- [ ] table de décision : une ligne par palier, pour les deux saisons
 
 ## Tests:
 - [ ] tester les fonctions de format, heure, depart
@@ -72,3 +89,7 @@
 - [ ] 24 -> 27/12/2027 : refus (5 nuits minimum)
 - [ ] 14 -> 16/07/2027 : refus (3 nuits minimum, nuit du 15 en haute saison)
 - [ ] 20 -> 23/12/2027 : accepté (3 nuits, haute saison sans Noël)
+- [ ] Rakoto (net 456 000, versé 137 000) : 27/12 -> 0 / 137 000 / 0 ; 03/01 -> 136 800 / 200 / 0 ; 05/01 -> 319 200 / 0 / 182 200
+- [ ] annuler une réservation déjà annulée : refus
+- [ ] annuler à la date du départ ou après : refus
+- [ ] Vanille 10 -> 15/08/2027 (net 1 458 000, versé 438 000) : 13/07 -> 0 ; 28/07 -> 70 % (13 jours) ; 06/08 -> 70 % ; 07/08 -> 100 %
