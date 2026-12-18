@@ -110,7 +110,7 @@ class ReservationService
         $final = $reduction[1];
         foreach ($reduction as $key => $val) {
             if ($val > $final)
-                $final = $reduction;
+                $final = $val;
         }
         return $final;
     }
