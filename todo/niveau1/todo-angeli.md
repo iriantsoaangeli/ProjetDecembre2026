@@ -33,6 +33,6 @@ ATRETO MBOLA TSISY DUREE FA SUR SEJOUR DAHOLO
 
 
 
-- [ ] Ecrire le test pour Les reductions
-- [ ] Mettre les resultat dans un log si il n'y a pas d'erreur 
-- [ ] Modifier le jeu de donnees
+- [x] Ecrire le test pour Les reductions
+- [x] Mettre les resultat dans un log si il n'y a pas d'erreur 
+- [x] Modifier le jeu de donnees
