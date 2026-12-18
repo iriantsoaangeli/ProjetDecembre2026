@@ -25,3 +25,22 @@
   - [x] getReductionFidelite(string $email):array
 - [x] Model Reservation 
   - [x] Fonction getAllSejour(email)
+
+## R10 :  Les remises ne se cumulent pas : on applique la plus forte. En cas d'égalité de pourcentage, la remise de longue durée est retenue. Remise en ariary = sous_total × pourcentage / 100, arrondie à l'ariary le plus proche (0,5 vers le haut).
+
+- [x] Modifier getReductionTotale pour prendre le plus gros 
+ATRETO MBOLA TSISY DUREE FA SUR SEJOUR DAHOLO
+
+
+
+- [x] Ecrire le test pour Les reductions
+- [x] Mettre les resultat dans un log si il n'y a pas d'erreur 
+- [x] Modifier le jeu de donnees
+
+## R11 : Taxe de séjour : 2 000 Ar par adulte et par nuit, comptée sur les 7 premières nuits seulement. Les enfants sont exonérés. La taxe n'est jamais remisée et se paie sur place.
+- [x] getTaxe($reservation) dans ReservationService
+- [x] Tests
+
+## R12 : Acompte (payé en ligne) : 30 % du net (total des nuits après remise, hors taxe), arrondi au millier d'ariary supérieur, sans dépasser le net. Si l'arrivée est dans moins de 7 jours (à la date du jour), le net entier est exigé.
+
+- [ ] Fonction getAcompte($reservation)

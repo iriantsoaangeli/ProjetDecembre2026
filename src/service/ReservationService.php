@@ -7,6 +7,7 @@ use Bungalows\model\Bungalow;
 use Bungalows\model\MajorationJour;
 use Bungalows\model\Reservation;
 use Bungalows\Dates;
+
 class ReservationService
 {
 
@@ -71,18 +72,22 @@ class ReservationService
         return 0;
     }
 
-    public function getReductionFidelite(string $email)
+    /**
+     * R9 : 5 % à partir de 2 séjours terminés, 8 % à partir de 5.
+     * Pas de remise si une nuit du séjour DEMANDÉ est en haute saison ;
+     * les anciens séjours servent seulement à compter.
+     */
+    public function getReductionFidelite(array $reservation)
     {
-        $sejours = $this->reservationModel->getSejourByEmail($email, date('Y-m-d'));
-        foreach ($sejours as $sejour) {
-            if (Dates::isDateChaudeArray($sejour['arrivee'], $sejour['depart'])) {
-                return 0;
-            }
+        if (Dates::isDateChaudeArray($reservation['arrivee'], $reservation['depart'])) {
+            return 0;
         }
-        if (count($sejours) >= 2)
-            return 0.05;
+        $sejours = $this->reservationModel->getSejourByEmail($reservation['email'], date('Y-m-d'));
+        // Le plus grand seuil d'abord : sinon 5 séjours tomberaient dans « >= 2 ».
         if (count($sejours) >= 5)
             return 0.08;
+        if (count($sejours) >= 2)
+            return 0.05;
         return 0;
     }
 
@@ -101,11 +106,17 @@ class ReservationService
         return 100;
     }
 
-    public function getTotalReduction(array $reservation): float
+    public function getTotalReduction(array $reservation)
     {
         $reduction = [];
         $reduction[] = $this->getReductionDuree($reservation);
-        return array_sum($reduction);
+        $reduction[] = $this->getReductionFidelite($reservation);
+        $final = $reduction[1];
+        foreach ($reduction as $key => $val) {
+            if ($val > $final)
+                $final = $val;
+        }
+        return $final;
     }
 
     public function weekEndPourcentage(string $nuit): int
@@ -130,6 +141,41 @@ class ReservationService
         return $prixTotal;
     }
 
+    /**
+     * R10 : remise en ariary = sous_total × pourcentage / 100, arrondie à l'ariary le plus proche (0,5 vers le haut).
+     * Le taux (ex. 0.10) est ramené en pourcentage entier pour calculer sans erreur d'arrondi des floats.
+     */
+    public function getRemise(array $reservation): int
+    {
+        $sousTotal = $this->calculerPrixTotal($reservation['id_bungalow'], $reservation['arrivee'], $reservation['depart']);
+        $pourcentage = (int) round($this->getTotalReduction($reservation) * 100);
+        return intdiv($sousTotal * $pourcentage + 50, 100);
+    }
+
+    /** Net = sous-total (somme des nuits) − remise, hors taxe. */
+    public function getNet(array $reservation): int
+    {
+        $sousTotal = $this->calculerPrixTotal($reservation['id_bungalow'], $reservation['arrivee'], $reservation['depart']);
+        return $sousTotal - $this->getRemise($reservation);
+    }
+
+    /**
+     * R12 : acompte payé en ligne = 30 % du net, arrondi au millier d'ariary supérieur, sans dépasser le net.
+     * Si l'arrivée est dans moins de 7 jours après $aujourdhui, le net entier est exigé.
+     * $aujourdhui (« AAAA-MM-JJ ») est un paramètre pour pouvoir simuler la date du jour.
+     */
+    public function getAcompte(array $reservation, string $aujourdhui): int
+    {
+        $net = $this->getNet($reservation);
+        if (Dates::ecartJours($aujourdhui, $reservation['arrivee']) < 7) {
+            return $net;
+        }
+        $trentePourcent = $net * 30 / 100;
+        // Arrondi au millier supérieur : 183 600 → 183,6 milliers → 184 milliers → 184 000.
+        $acompte = (int) ceil($trentePourcent / 1000) * 1000;
+        return min($acompte, $net);
+    }
+
     public function getSejourMinimal(string $arrivee, string $depart): int
     {
         $haute = false;
@@ -147,5 +193,16 @@ class ReservationService
     public function checkSejourMin(string $arrivee, string $depart): bool
     {
         return Dates::ecartJours($arrivee, $depart) >= $this->getSejourMinimal($arrivee, $depart);
+    }
+    /**
+     * R11 : taxe de séjour, 2 000 Ar par adulte et par nuit, sur les 7 premières nuits.
+     * Les enfants ne paient pas. La taxe n'est jamais remisée.
+     */
+    public function getTaxe(array $reservation): int
+    {
+        $nuits = Dates::ecartJours($reservation['arrivee'], $reservation['depart']);
+        $nuitsTaxees = min($nuits, 7);
+        $taxeParAdulte = 2000 * $nuitsTaxees;
+        return $taxeParAdulte * $reservation['adultes'];
     }
 }

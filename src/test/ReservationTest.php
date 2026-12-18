@@ -11,7 +11,7 @@ class ReservationTest
     public function __construct()
     {
         $this->reservationModel = new \Bungalows\model\Reservation();
-        $this->reservationService = new ReservationService($this->reservationModel, new \Bungalows\model\Bungalow());
+        $this->reservationService = new ReservationService($this->reservationModel, new \Bungalows\model\Bungalow(), new \Bungalows\model\MajorationJour());
     }
     /** Une ligne de `reservation` telle que la renvoie fetch() en FETCH_ASSOC (copie de la 1re ligne de seed.sql). */
     function getDataSet(): array
@@ -33,5 +33,41 @@ class ReservationTest
     public function testReductionDuree(array $reservation): int|float
     {
         return $this->reservationService->getReductionDuree($reservation);
+    }
+
+    /** Taux de remise de fidélité (R9) du client, ex. 0.05 pour 5 %. Lit la base. */
+    public function testReductionFidelite(array $reservation): int|float
+    {
+        return $this->reservationService->getReductionFidelite($reservation);
+    }
+
+    /** Taux de remise retenu (R10) : la plus forte des deux. Lit la base. */
+    public function testTotalReduction(array $reservation): int|float
+    {
+        return $this->reservationService->getTotalReduction($reservation);
+    }
+
+    /** Taxe de séjour (R11) en ariary. */
+    public function testTaxe(array $reservation): int
+    {
+        return $this->reservationService->getTaxe($reservation);
+    }
+
+    /** Remise en ariary (R10). Lit la base. */
+    public function testRemise(array $reservation): int
+    {
+        return $this->reservationService->getRemise($reservation);
+    }
+
+    /** Net = sous-total − remise, hors taxe. Lit la base. */
+    public function testNet(array $reservation): int
+    {
+        return $this->reservationService->getNet($reservation);
+    }
+
+    /** Acompte payé en ligne (R12). Lit la base. */
+    public function testAcompte(array $reservation, string $aujourdhui): int
+    {
+        return $this->reservationService->getAcompte($reservation, $aujourdhui);
     }
 }
