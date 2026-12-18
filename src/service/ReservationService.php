@@ -57,4 +57,17 @@ class ReservationService
     {
         return Dates::ecartJours($arrivee, $depart) <= 30;
     }
+
+    public function getReductionDuree(array $reservation){
+        $intervalles = Dates::ecartJours($reservation['arrivee'], $reservation['depart']);
+        switch($intervalles):
+            case $intervalles >= 7 && $intervalles < 14:
+                return 0.10;
+            case $ $intervalles >= 14:
+                return 0.15;
+            default:
+                return 0;
+        endswitch;
+    }
+
 }
