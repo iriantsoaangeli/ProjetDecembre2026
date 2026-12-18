@@ -37,9 +37,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `508ef2f`|  Son claude dit du mal mon code puis le casse  | |
+| 2 |`7454fc1` |On a fait la meme fonction pour la periode chaude ,pas tres grave | |
+| 3 | `44d9e83`|Le controller est pas lisible | |
 
 ## Étiquettes de fin de niveau posées par moi
 
