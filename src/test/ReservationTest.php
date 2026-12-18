@@ -28,4 +28,10 @@ class ReservationTest
     {
         $this->reservationService->checkSuperposition($r1, $r2);
     }
+
+    /** Taux de remise de longue durée (R8) de la réservation, ex. 0.10 pour 10 %. */
+    public function testReductionDuree(array $reservation): int|float
+    {
+        return $this->reservationService->getReductionDuree($reservation);
+    }
 }
