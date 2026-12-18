@@ -46,7 +46,7 @@ class ReservationService
     public function checkCapacite(int $idBungalow, int $adultes, int $enfants): bool
     {
         $capacite = $this->bungalowModel->getCapaciteById(($idBungalow));
-        $places = $adultes + (int) ceil($enfants/2);
+        $places = $adultes + (int) ceil($enfants / 2);
 
         return $places <= $capacite;
     }
@@ -61,30 +61,33 @@ class ReservationService
         return Dates::ecartJours($arrivee, $depart) <= 30;
     }
 
-    public function getReductionDuree(array $reservation){
+    public function getReductionDuree(array $reservation)
+    {
         $intervalles = Dates::ecartJours($reservation['arrivee'], $reservation['depart']);
-            if( $intervalles >= 7 && $intervalles < 14)
-                return 0.10;
-            if(  $intervalles >= 14)
-                return 0.15;
-                return 0;
+        if ($intervalles >= 7 && $intervalles < 14)
+            return 0.10;
+        if ($intervalles >= 14)
+            return 0.15;
+        return 0;
     }
 
-    public function getReductionFidelite(string $email){
+    public function getReductionFidelite(string $email)
+    {
         $sejours = $this->reservationModel->getSejourByEmail($email, date('Y-m-d'));
         foreach ($sejours as $sejour) {
             if (Dates::isDateChaudeArray($sejour['arrivee'], $sejour['depart'])) {
                 return 0;
             }
         }
-        if (count($sejours) >= 2) 
+        if (count($sejours) >= 2)
             return 0.05;
-        if (count($sejours) >= 5) 
+        if (count($sejours) >= 5)
             return 0.08;
         return 0;
     }
 
-    public static function saisonPourcentage(string $nuit): int{
+    public static function saisonPourcentage(string $nuit): int
+    {
         $md = substr($nuit, 5);
         //haute 15/07 → 15/09, et 15/12 → 05/01 (passe d'une année à l'autre)
         if (($md >= '07-15' && $md <= '09-15') || ($md >= '12-15' || $md <= '01-15')) {
@@ -121,11 +124,28 @@ class ReservationService
     {
         $base = $this->bungalowModel->getPrixByBaseById($idBungalow);
         $prixTotal = 0;
-        foreach(Dates::nuits($arrivee, $depart) as $nuit) {
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
             $prixTotal += $this->prixNuit($base, $nuit);
         }
         return $prixTotal;
     }
+
+    public function getSejourMinimal(string $arrivee, string $depart): int
+    {
+        $haute = false;
+        foreach (Dates::nuits($arrivee, $depart) as $nuit) {
+            $md = substr($nuit, 5);
+            if ($md >= '12-24' || $md <= '01-01') {
+                return 5;
+            }
+            if (self::saisonPourcentage($nuit) === 150) {
+                $haute = true;
+            }
+        }
+        return $haute ? 3 : 1;
+    }
+    public function checkSejourMin(string $arrivee, string $depart): bool
+    {
+        return Dates::ecartJours($arrivee, $depart) >= $this->getSejourMinimal($arrivee, $depart);
+    }
 }
-
-
