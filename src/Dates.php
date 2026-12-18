@@ -48,9 +48,11 @@ final class Dates
     /**
      * Verifie si la date n'est pas dans le passé (aujourd'hui inclus).
      */
-    public static function isPasDansLePasse(string $date): bool
+    public static function isPasDansLePasse(string $date, ?string $aujourdhui = null): bool
     {
-        return self::lire($date) >= new DateTimeImmutable('today');
+        // $aujourdhui : date du jour simulée (« AAAA-MM-JJ ») ; par défaut, la vraie date du jour.
+        $jour = $aujourdhui !== null ? self::lire($aujourdhui) : new DateTimeImmutable('today');
+        return self::lire($date) >= $jour;
     }
 
     /**
