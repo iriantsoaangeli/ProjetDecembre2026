@@ -159,4 +159,15 @@ class ReservationService
     {
         return Dates::ecartJours($arrivee, $depart) >= $this->getSejourMinimal($arrivee, $depart);
     }
+    /**
+     * R11 : taxe de séjour, 2 000 Ar par adulte et par nuit, sur les 7 premières nuits.
+     * Les enfants ne paient pas. La taxe n'est jamais remisée.
+     */
+    public function getTaxe(array $reservation): int
+    {
+        $nuits = Dates::ecartJours($reservation['arrivee'], $reservation['depart']);
+        $nuitsTaxees = min($nuits, 7);
+        $taxeParAdulte = 2000 * $nuitsTaxees;
+        return $taxeParAdulte * $reservation['adultes'];
+    }
 }
