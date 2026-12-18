@@ -1,28 +1,33 @@
 <?php
+declare(strict_types=1);
 
-/*
- * FlightPHP Framework
- * @copyright   Copyright (c) 2024, Mike Cao <mike@mikecao.com>, n0nag0n <n0nag0n@sky-9.com>
- * @license     MIT, http://flightphp.com/license
-                                                                  .____   __ _
-     __o__   _______ _ _  _                                     /     /
-     \    ~\                                                  /      /
-       \     '\                                         ..../      .'
-        . ' ' . ~\                                      ' /       /
-       .  _    .  ~ \  .+~\~ ~ ' ' " " ' ' ~ - - - - - -''_      /
-      .  <#  .  - - -/' . ' \  __                          '~ - \
-       .. -           ~-.._ / |__|  ( )  ( )  ( )  0  o    _ _    ~ .
-     .-'                                               .- ~    '-.    -.
-    <                      . ~ ' ' .             . - ~             ~ -.__~_. _ _
-      ~- .       N121PP  .          . . . . ,- ~
-            ' ~ - - - - =.   <#>    .         \.._
-                        .     ~      ____ _ .. ..  .- .
-                         .         '        ~ -.        ~ -.
-                           ' . . '               ~ - .       ~-.
-                                                       ~ - .      ~ .
-                                                              ~ -...0..~. ____
-   Cessna 402  (Wings)
-   by Dick Williams, rjw1@tyrell.net
-*/
-$ds = DIRECTORY_SEPARATOR;
-require(__DIR__. $ds . '..' . $ds . 'app' . $ds . 'config' . $ds . 'bootstrap.php');
+// Lancer : php -S localhost:8000 -t public   (depuis le dossier du projet)
+require __DIR__ . '/../vendor/autoload.php';
+
+use Bungalows\controller\ReservationController;
+use Bungalows\model\Bungalow;
+use Bungalows\model\MajorationJour;
+use Bungalows\model\Reservation;
+use Bungalows\service\AnnulationService;
+use Bungalows\service\ReservationService;
+use Bungalows\service\TarifService;
+
+Flight::set('flight.views.path', __DIR__ . '/../app/views');
+
+$reservationModel = new Reservation();
+$bungalowModel = new Bungalow();
+$tarifService = new TarifService($reservationModel, $bungalowModel, new MajorationJour());
+$controller = new ReservationController(
+    $reservationModel,
+    $bungalowModel,
+    new ReservationService($reservationModel, $bungalowModel, $tarifService),
+    $tarifService,
+    new AnnulationService($reservationModel)
+);
+
+Flight::route('GET /', [$controller, 'accueil']);
+Flight::route('POST /devis', [$controller, 'devis']);
+Flight::route('POST /reserver', [$controller, 'reserver']);
+Flight::route('POST /annuler/@id', [$controller, 'annuler']);
+
+Flight::start();
