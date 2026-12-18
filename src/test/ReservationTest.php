@@ -3,7 +3,9 @@
 namespace Bungalows\test;
 
 use \Bungalows\service\ReservationService;
-class ReservationTest {
+
+class ReservationTest
+{
     private ReservationService $reservationService;
     private \Bungalows\model\Reservation $reservationModel;
     public function __construct()
@@ -12,12 +14,18 @@ class ReservationTest {
         $this->reservationService = new ReservationService($this->reservationModel);
     }
     /** Une ligne de `reservation` telle que la renvoie fetch() en FETCH_ASSOC (copie de la 1re ligne de seed.sql). */
-    function getDataSet():array{
+    function getDataSet(): array
+    {
         return [
             'id' => 1,
             'id_bungalow' => 1,
             'arrivee' => '2026-03-02',
             'depart' => '2026-03-05'
         ];
+    }
+
+    public function testChevauchement(array $r1, array $r2): void
+    {
+        $this->reservationService->checkSuperposition($r1, $r2);
     }
 }
