@@ -46,6 +46,14 @@ final class Dates
     }
 
     /**
+     * Verifie si la date n'est pas dans le passé (aujourd'hui inclus).
+     */
+    public static function isPasDansLePasse(string $date): bool
+    {
+        return self::lire($date) >= new DateTimeImmutable('today');
+    }
+
+    /**
      * Verifie si les deux dates sont le même jour.
      */
     public static function isMemeJour(string $date1, string $date2): bool
