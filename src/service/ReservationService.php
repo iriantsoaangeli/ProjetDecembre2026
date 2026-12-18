@@ -7,6 +7,7 @@ use Bungalows\model\Bungalow;
 use Bungalows\model\MajorationJour;
 use Bungalows\model\Reservation;
 use Bungalows\Dates;
+
 class ReservationService
 {
 
@@ -105,7 +106,13 @@ class ReservationService
     {
         $reduction = [];
         $reduction[] = $this->getReductionDuree($reservation);
-        return array_sum($reduction);
+        $reduction[] = $this->getReductionFidelite($reservation['email']);
+        $final = $reduction[1];
+        foreach ($reduction as $key => $val) {
+            if ($reduction > $final)
+                $final = $reduction;
+        }
+        return $final;
     }
 
     public function weekEndPourcentage(string $nuit): int
