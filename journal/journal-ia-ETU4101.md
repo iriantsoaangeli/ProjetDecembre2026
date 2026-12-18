@@ -22,6 +22,10 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 1 | ~12h00 | Claude Code, Claude Opus 5.5 | Sens de `createFromFormat('!Y-m-d')` et comment refuser le 30 février | Gardée | `isDateValide` réécrite avec `lire() !== null` | `2027-02-30` → refusée | `0ea1744` |
 | 2 | ~12h30 | Claude Code, Claude Opus 5.5 | Écrire `checkCapacite` (arrondi supérieur des enfants) | Modifiée | Écrite moi-même avec 3 paramètres (bungalow, adultes, enfants) | Jeux d'essai de l'énoncé : 3 cas sur 3 | `7864308` |
 | 3 | ~12h50 | Claude Code, Claude Opus 5.5 | Arrivée pas dans le passé | Modifiée | `new DateTimeImmutable('today')` au lieu de passer la date du jour en paramètre | Pas encore testée | `b30d67c` |
+| 4 | ~14h15 | Claude Code, Claude Opus 5.5 | Mettre la majoration week-end en base | Gardée | — | 7 lignes en base | `cbf8c85` |
+| 5 | ~14h25 | Claude Code, Claude Opus 5.5 | Saison haute/moyenne avec le cas 15/12 → 05/01 | Modifiée | Condition d'hiver corrigée après relecture | 14 bornes testées | `e117547` |
+| 6 | ~14h50 | Claude Code, Claude Opus 5.5 | Calcul du prix total (R6) | Modifiée | Noms de fonctions changés | Jeu d'essai A : 612 000 | `b10665e` |
+| 7 | ~15h20 | Claude Code, Claude Opus 5.5 | Séjour minimal (R7) | Gardée | `checkSejourMin` renommée | 3 cas de l'énoncé | `9fd45ad` |
 
 ## Bilan personnel (trois à cinq lignes)
 

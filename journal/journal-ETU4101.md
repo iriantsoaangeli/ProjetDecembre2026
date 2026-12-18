@@ -25,6 +25,12 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 5 | 18/12 12h57 | 1 | Arrivée pas dans le passé (R1) | `b30d67c` | À tester | |
 | 6 | 18/12 13h11 | 1 | Requêtes préparées | `bb54462` | Capacité Ylang = 2 | `:id` ignoré avant |
 | 7 | 18/12 13h12 | 1 | Durée et adulte (R4) | `f836efd` | 31 nuits : refus | |
+| 8 | 18/12 14h20 | 2 | Table majoration_jour | `cbf8c85` | 7 lignes, ven/sam = 120 | |
+| 9 | 18/12 14h29 | 2 | Saisons (R5) | `e117547` | 25/12 et 02/01 = 150 | Hiver corrigé ensuite |
+| 10 | 18/12 14h45 | 2 | Modèle MajorationJour | `f555f11` | — | |
+| 11 | 18/12 14h56 | 2 | Week-end et prix total (R6) | `b10665e` | Vanille ven. 05/02/2027 = 216 000 ; A = 612 000 | |
+| 12 | 18/12 15h05 | 2 | Correctifs nom de fonction et colonne | `dac42e6` | Prix total OK | |
+| 13 | 18/12 15h26 | 2 | Séjour minimal (R7) | `9fd45ad` | 24→27/12 : refus ; 14→16/07 : refus ; 20→23/12 : ok | |
 
 ## Relectures croisées
 
