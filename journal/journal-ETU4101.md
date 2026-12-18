@@ -43,14 +43,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `80bbcd5` | Fermetures et statut oubliés | |
+| 2 | `081fdbc` | Taux en float, fragile | |
+| 3 | `d009c34` | Connexion partagée, bonne idée | |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` | `508ef2f` |
+| 2 | `niveau-2` | `7454fc1` |
+| 3 | `niveau-3` | `44d9e83` |

@@ -29,14 +29,18 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | 8 | ~15h55 | Claude Code, Claude Opus 5.5 | Pénalité d'annulation avec seuils doublés (R13, R14) | Gardée (code écrit par l'IA) | — | 7 jeux d'essai + question 5 | `cbfeb40` |
 | 9 | ~16h00 | Claude Code, Claude Opus 5.5 | Refus d'annulation et `Reservation::annuler` | Gardée (code écrit par l'IA) | — | 4 refus ; ligne ANNULEE en base | `bc786da` |
 | 10 | ~16h00 | Claude Code, Claude Opus 5.5 | Découpage en TarifService et AnnulationService | Gardée (code écrit par l'IA) | — | 10 groupes de tests OK | `bb2047b` |
+| 11 | ~16h15 | Claude Code, Claude Opus 5.5 | Rédaction de NOTES.md (cas limites, table de décision, questions 1 à 7) | À relire | — | Table de décision comparée au code | — |
 
 ## Bilan personnel (trois à cinq lignes)
 
 1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
+- il m'a montre un truc faux et j'ai du l'ecrire moi meme, ca m'a montre un truc sauvage sans rapport a la base.
 2. Une chose comprise grâce à elle :
+- comment marche une majoration et la penalite
 3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+- R7
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livré.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Je peux expliquer l'ensemble du code livré.
