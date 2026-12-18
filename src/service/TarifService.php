@@ -6,6 +6,7 @@ use Bungalows\model\Bungalow;
 use Bungalows\model\MajorationJour;
 use Bungalows\model\Reservation;
 use Bungalows\Dates;
+use PDO;
 
 /**
  * Tarification (niveau 2) : prix des nuits (R5, R6), remises (R8 à R10), taxe (R11), acompte (R12).
@@ -40,25 +41,25 @@ class TarifService
     }
 
     /** R6 : majoration du jour de la nuit, lue dans la table majoration_jour. */
-    public function weekEndPourcentage(string $nuit): int
+    public function weekEndPourcentage(string $nuit, ?PDO $db = null): int
     {
         $jour = (int) date('N', strtotime($nuit));
-        return $this->majorationModel->getMajorationByJour($jour);
+        return $this->majorationModel->getMajorationByJour($jour, $db);
     }
 
-    public function prixNuit(int $base, string $nuit): int
+    public function prixNuit(int $base, string $nuit, ?PDO $db = null): int
     {
-        $brut = $base * self::saisonPourcentage($nuit) * $this->weekEndPourcentage($nuit);
+        $brut = $base * self::saisonPourcentage($nuit) * $this->weekEndPourcentage($nuit, $db);
         return intdiv($brut + 5000, 10000); // diviser par 10000 et arrondir 0,5 plus haut
     }
 
     /** Sous-total : somme des prix des nuits, sans remise ni taxe. */
-    public function calculerPrixTotal(int $idBungalow, string $arrivee, string $depart): int
+    public function calculerPrixTotal(int $idBungalow, string $arrivee, string $depart, ?PDO $db = null): int
     {
-        $base = $this->bungalowModel->getPrixByBaseById($idBungalow);
+        $base = $this->bungalowModel->getPrixByBaseById($idBungalow, $db);
         $prixTotal = 0;
         foreach (Dates::nuits($arrivee, $depart) as $nuit) {
-            $prixTotal += $this->prixNuit($base, $nuit);
+            $prixTotal += $this->prixNuit($base, $nuit, $db);
         }
         return $prixTotal;
     }
@@ -77,13 +78,14 @@ class TarifService
      * R9 : 5 % à partir de 2 séjours terminés, 8 % à partir de 5.
      * Pas de remise si une nuit du séjour DEMANDÉ est en haute saison ;
      * les anciens séjours servent seulement à compter.
+     * $aujourdhui (« AAAA-MM-JJ ») : date du jour, en paramètre pour pouvoir la simuler.
      */
-    public function getReductionFidelite(array $reservation)
+    public function getReductionFidelite(array $reservation, string $aujourdhui, ?PDO $db = null)
     {
         if (Dates::isDateChaudeArray($reservation['arrivee'], $reservation['depart'])) {
             return 0;
         }
-        $sejours = $this->reservationModel->getSejourByEmail($reservation['email'], date('Y-m-d'));
+        $sejours = $this->reservationModel->getSejourByEmail($reservation['email'], $aujourdhui, $db);
         // Le plus grand seuil d'abord : sinon 5 séjours tomberaient dans « >= 2 ».
         if (count($sejours) >= 5)
             return 0.08;
@@ -92,11 +94,11 @@ class TarifService
         return 0;
     }
 
-    public function getTotalReduction(array $reservation)
+    public function getTotalReduction(array $reservation, string $aujourdhui, ?PDO $db = null)
     {
         $reduction = [];
         $reduction[] = $this->getReductionDuree($reservation);
-        $reduction[] = $this->getReductionFidelite($reservation);
+        $reduction[] = $this->getReductionFidelite($reservation, $aujourdhui, $db);
         $final = $reduction[1];
         foreach ($reduction as $key => $val) {
             if ($val > $final)
@@ -109,18 +111,18 @@ class TarifService
      * R10 : remise en ariary = sous_total × pourcentage / 100, arrondie à l'ariary le plus proche (0,5 vers le haut).
      * Le taux (ex. 0.10) est ramené en pourcentage entier pour calculer sans erreur d'arrondi des floats.
      */
-    public function getRemise(array $reservation): int
+    public function getRemise(array $reservation, string $aujourdhui, ?PDO $db = null): int
     {
-        $sousTotal = $this->calculerPrixTotal($reservation['id_bungalow'], $reservation['arrivee'], $reservation['depart']);
-        $pourcentage = (int) round($this->getTotalReduction($reservation) * 100);
+        $sousTotal = $this->calculerPrixTotal($reservation['id_bungalow'], $reservation['arrivee'], $reservation['depart'], $db);
+        $pourcentage = (int) round($this->getTotalReduction($reservation, $aujourdhui, $db) * 100);
         return intdiv($sousTotal * $pourcentage + 50, 100);
     }
 
     /** Net = sous-total (somme des nuits) − remise, hors taxe. */
-    public function getNet(array $reservation): int
+    public function getNet(array $reservation, string $aujourdhui, ?PDO $db = null): int
     {
-        $sousTotal = $this->calculerPrixTotal($reservation['id_bungalow'], $reservation['arrivee'], $reservation['depart']);
-        return $sousTotal - $this->getRemise($reservation);
+        $sousTotal = $this->calculerPrixTotal($reservation['id_bungalow'], $reservation['arrivee'], $reservation['depart'], $db);
+        return $sousTotal - $this->getRemise($reservation, $aujourdhui, $db);
     }
 
     /**
@@ -140,9 +142,9 @@ class TarifService
      * Si l'arrivée est dans moins de 7 jours après $aujourdhui, le net entier est exigé.
      * $aujourdhui (« AAAA-MM-JJ ») est un paramètre pour pouvoir simuler la date du jour.
      */
-    public function getAcompte(array $reservation, string $aujourdhui): int
+    public function getAcompte(array $reservation, string $aujourdhui, ?PDO $db = null): int
     {
-        $net = $this->getNet($reservation);
+        $net = $this->getNet($reservation, $aujourdhui, $db);
         if (Dates::ecartJours($aujourdhui, $reservation['arrivee']) < 7) {
             return $net;
         }

@@ -62,4 +62,60 @@ class Reservation
         return $stmt->rowCount() === 1;
     }
 
+    /**
+     * R2 : nombre de réservations CONFIRMEE et de fermetures du bungalow qui ont au moins
+     * une nuit en commun avec [arrivee, depart[ (le départ n'est pas une nuit).
+     * $idIgnore : réservation à ne pas compter (utile pour modifier un séjour existant).
+     * $db est obligatoire : la fonction sert dans la transaction de reserver().
+     */
+    public function compterConflits(PDO $db, int $idBungalow, string $arrivee, string $depart, ?int $idIgnore = null): int
+    {
+        $stmt = $db->prepare(
+            "SELECT
+                (SELECT COUNT(*) FROM reservation
+                  WHERE id_bungalow = :bungalow
+                    AND statut = 'CONFIRMEE'
+                    AND arrivee < :depart AND depart > :arrivee
+                    AND id IS NOT :ignore)
+              + (SELECT COUNT(*) FROM fermeture
+                  WHERE id_bungalow = :bungalow
+                    AND debut < :depart AND fin > :arrivee)"
+        );
+        $stmt->execute([
+            ':bungalow' => $idBungalow,
+            ':arrivee' => $arrivee,
+            ':depart' => $depart,
+            ':ignore' => $idIgnore,
+        ]);
+        return (int) $stmt->fetchColumn();
+    }
+
+    /**
+     * Enregistre une réservation CONFIRMEE et renvoie son id.
+     * $reservation : id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, net, taxe, verse, cree_le.
+     */
+    public function inserer(PDO $db, array $reservation): int
+    {
+        $stmt = $db->prepare(
+            "INSERT INTO reservation
+                (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, statut, net, taxe, verse, cree_le)
+             VALUES
+                (:id_bungalow, :nom_client, :email, :arrivee, :depart, :adultes, :enfants, 'CONFIRMEE', :net, :taxe, :verse, :cree_le)"
+        );
+        $stmt->execute([
+            ':id_bungalow' => $reservation['id_bungalow'],
+            ':nom_client' => $reservation['nom_client'],
+            ':email' => $reservation['email'],
+            ':arrivee' => $reservation['arrivee'],
+            ':depart' => $reservation['depart'],
+            ':adultes' => $reservation['adultes'],
+            ':enfants' => $reservation['enfants'],
+            ':net' => $reservation['net'],
+            ':taxe' => $reservation['taxe'],
+            ':verse' => $reservation['verse'],
+            ':cree_le' => $reservation['cree_le'],
+        ]);
+        return (int) $db->lastInsertId();
+    }
+
 }
