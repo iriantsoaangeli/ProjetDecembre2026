@@ -302,6 +302,39 @@ function testIsDateChaudeArray($testData): array
     return ['titre' => 'Séjour avec une nuit en haute saison (isDateChaudeArray)', 'colonnes' => ['Résultat', 'Cas', 'Séjour', 'Attendu', 'Obtenu'], 'lignes' => $lignes];
 }
 
+/**
+ * Taxe de séjour (R11) : 2 000 Ar par adulte et par nuit, 7 premières nuits seulement, enfants exonérés.
+ * A à H : exemples du devis de l'énoncé. Le nombre d'adultes de A, B, E et F n'y est pas écrit :
+ * il est déduit de la taxe affichée.
+ */
+$testTaxes = [
+    'A : 3 nuits, 2 adultes' => ['reservation' => ['arrivee' => '2027-02-04', 'depart' => '2027-02-07', 'adultes' => 2, 'enfants' => 0], 'attendu' => 12000],
+    'B : 7 nuits, 2 adultes' => ['reservation' => ['arrivee' => '2027-02-08', 'depart' => '2027-02-15', 'adultes' => 2, 'enfants' => 0], 'attendu' => 28000],
+    'D : 5 nuits, 3 adultes + 1 enfant' => ['reservation' => ['arrivee' => '2027-02-08', 'depart' => '2027-02-13', 'adultes' => 3, 'enfants' => 1], 'attendu' => 30000],
+    'E : 5 nuits, 2 adultes' => ['reservation' => ['arrivee' => '2027-07-13', 'depart' => '2027-07-18', 'adultes' => 2, 'enfants' => 0], 'attendu' => 20000],
+    'F : 14 nuits, 2 adultes (7 taxées)' => ['reservation' => ['arrivee' => '2027-03-01', 'depart' => '2027-03-15', 'adultes' => 2, 'enfants' => 0], 'attendu' => 28000],
+    'H : 6 nuits, 2 adultes + 2 enfants' => ['reservation' => ['arrivee' => '2027-12-28', 'depart' => '2028-01-03', 'adultes' => 2, 'enfants' => 2], 'attendu' => 24000],
+    '1 nuit, 1 adulte' => ['reservation' => ['arrivee' => '2027-03-01', 'depart' => '2027-03-02', 'adultes' => 1, 'enfants' => 0], 'attendu' => 2000],
+    '8 nuits, 1 adulte (7 taxées)' => ['reservation' => ['arrivee' => '2027-03-01', 'depart' => '2027-03-09', 'adultes' => 1, 'enfants' => 0], 'attendu' => 14000],
+    '3 nuits, 1 adulte + 3 enfants' => ['reservation' => ['arrivee' => '2027-03-01', 'depart' => '2027-03-04', 'adultes' => 1, 'enfants' => 3], 'attendu' => 6000],
+];
+
+function testTaxe($testData): array
+{
+    $tester = new ReservationTest();
+    $lignes = [];
+    foreach ($testData as $nom => $data) {
+        $r = $data['reservation'];
+        $obtenu = $tester->testTaxe($r);
+        $lignes[] = [
+            $obtenu === $data['attendu'] ? 'OK' : 'ECHEC', $nom,
+            $r['arrivee'] . ' → ' . $r['depart'], $r['adultes'], $r['enfants'],
+            $data['attendu'], $obtenu,
+        ];
+    }
+    return ['titre' => 'Taxe de séjour (R11)', 'colonnes' => ['Résultat', 'Cas', 'Séjour', 'Adultes', 'Enfants', 'Attendu (Ar)', 'Obtenu (Ar)'], 'lignes' => $lignes];
+}
+
 rapporter([
     testChevauvement($testChevauchement),
     testReductionDuree($testChevauchement),
@@ -309,4 +342,5 @@ rapporter([
     testTotalReduction($testReductions),
     testIsDateChaude($testDatesChaudes),
     testIsDateChaudeArray($testSejoursChauds),
+    testTaxe($testTaxes),
 ], __DIR__ . '/resultats.md');

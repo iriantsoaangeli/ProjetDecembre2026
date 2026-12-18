@@ -1,6 +1,6 @@
 # Résultats des tests
 
-Lancés le 2026-12-18 12:24
+Lancés le 2026-12-18 12:31
 
 ## Chevauchement : 14/14 passés
 
@@ -101,3 +101,17 @@ Lancés le 2026-12-18 12:24
 | OK | Faly : 3 → 6 novembre 2025 | 2025-11-03 → 2025-11-06 | false | false |
 | OK | Rakoto : 2 → 5 mars 2026 | 2026-03-02 → 2026-03-05 | false | false |
 | OK | Rakoto : 10 → 13 juin 2026 | 2026-06-10 → 2026-06-13 | false | false |
+
+## Taxe de séjour (R11) : 9/9 passés
+
+| Résultat | Cas | Séjour | Adultes | Enfants | Attendu (Ar) | Obtenu (Ar) |
+|---|---|---|---|---|---|---|
+| OK | A : 3 nuits, 2 adultes | 2027-02-04 → 2027-02-07 | 2 | 0 | 12000 | 12000 |
+| OK | B : 7 nuits, 2 adultes | 2027-02-08 → 2027-02-15 | 2 | 0 | 28000 | 28000 |
+| OK | D : 5 nuits, 3 adultes + 1 enfant | 2027-02-08 → 2027-02-13 | 3 | 1 | 30000 | 30000 |
+| OK | E : 5 nuits, 2 adultes | 2027-07-13 → 2027-07-18 | 2 | 0 | 20000 | 20000 |
+| OK | F : 14 nuits, 2 adultes (7 taxées) | 2027-03-01 → 2027-03-15 | 2 | 0 | 28000 | 28000 |
+| OK | H : 6 nuits, 2 adultes + 2 enfants | 2027-12-28 → 2028-01-03 | 2 | 2 | 24000 | 24000 |
+| OK | 1 nuit, 1 adulte | 2027-03-01 → 2027-03-02 | 1 | 0 | 2000 | 2000 |
+| OK | 8 nuits, 1 adulte (7 taxées) | 2027-03-01 → 2027-03-09 | 1 | 0 | 14000 | 14000 |
+| OK | 3 nuits, 1 adulte + 3 enfants | 2027-03-01 → 2027-03-04 | 1 | 3 | 6000 | 6000 |

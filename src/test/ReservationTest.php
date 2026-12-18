@@ -11,7 +11,7 @@ class ReservationTest
     public function __construct()
     {
         $this->reservationModel = new \Bungalows\model\Reservation();
-        $this->reservationService = new ReservationService($this->reservationModel, new \Bungalows\model\Bungalow());
+        $this->reservationService = new ReservationService($this->reservationModel, new \Bungalows\model\Bungalow(), new \Bungalows\model\MajorationJour());
     }
     /** Une ligne de `reservation` telle que la renvoie fetch() en FETCH_ASSOC (copie de la 1re ligne de seed.sql). */
     function getDataSet(): array
@@ -45,5 +45,11 @@ class ReservationTest
     public function testTotalReduction(array $reservation): int|float
     {
         return $this->reservationService->getTotalReduction($reservation);
+    }
+
+    /** Taxe de séjour (R11) en ariary. */
+    public function testTaxe(array $reservation): int
+    {
+        return $this->reservationService->getTaxe($reservation);
     }
 }
